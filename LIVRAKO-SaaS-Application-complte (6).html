@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#FFD801" />
+  <title>LIVRAKO — Move Smarter. Deliver Faster.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <style>
+    :root{
+      --cream:#FFF6D2;
+      --yellow:#FFD801;
+      --ink:#000000;
+      --white:#FFFFFF;
+      --char:#666664;
+      --oat:#CCCBC7;
+      --fawn:#DCDCE6;
+      --slab:"Roboto Slab",serif;
+      --sans:"DM Sans",sans-serif;
+      --mono:"DM Mono",monospace;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      min-width:360px;
+      background:var(--cream);
+      color:var(--ink);
+      font:16px/1.5 var(--sans);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    a{text-decoration:none;color:inherit}
+    h1,h2,h3,h4{font-family:var(--slab);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+    h1{font-size:clamp(44px,7vw,86px)}
+    h2{font-size:clamp(34px,5vw,62px)}
+    h3{font-size:clamp(24px,3vw,32px)}
+    img,svg,canvas{display:block;max-width:100%}
+
+    .shell{width:min(1200px,calc(100% - 38px));margin:auto}
+    .view{display:none;min-height:70vh}
+    .view.active{display:block}
+    .section{padding:86px 0}
+    .grid{display:grid;gap:20px}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .muted{color:var(--char)}
+    .small{font-size:13px}
+    .mono{font-family:var(--mono)}
+    .eyebrow{
+      margin-bottom:12px;
+      font:700 12px/1 var(--mono);
+      letter-spacing:.11em;
+      text-transform:uppercase;
+    }
+
+    .btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:50px;
+      padding:13px 24px;
+      border:1.5px solid var(--ink);
+      border-radius:9999px;
+      background:transparent;
+      font-weight:800;
+      overflow:hidden;
+      isolation:isolate;
+      transition:transform .22s var(--ease),background .22s var(--ease),box-shadow .22s var(--ease);
+    }
+    .btn:before{
+      content:"";
+      position:absolute;
+      inset:auto auto -80% -20%;
+      z-index:-1;
+      width:140%;
+      height:90%;
+      background:rgba(0,0,0,.1);
+      border-radius:999px;
+      transform:rotate(-6deg);
+      transition:transform .32s var(--ease);
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+    .btn:hover:before{transform:translateY(-55%) rotate(-6deg)}
+    .btn-primary{background:var(--yellow)}
+    .btn-dark{background:var(--ink);color:var(--white)}
+    .btn-white{background:var(--white)}
+    .btn-small{min-height:40px;padding:8px 15px;font-size:13px}
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      padding:30px;
+      border:1px solid var(--ink);
+      border-radius:20px;
+      background:var(--white);
+      transform-style:preserve-3d;
+      transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+    }
+    .card.warm{background:var(--cream)}
+    .card.yellow{background:var(--yellow)}
+    .card.dark{background:var(--ink);color:var(--white)}
+    .card.dark .muted{color:var(--oat)}
+    a.card,.card.link{display:block;cursor:pointer}
+    a.card:hover,.card.link:hover{box-shadow:0 10px 0 rgba(0,0,0,.1)}
+    .card-cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+    .tag,.status{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      width:max-content;
+      border:1px solid var(--ink);
+      border-radius:999px;
+      font-weight:800;
+    }
+    .tag{padding:6px 14px;background:var(--white);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+    .tag.yellow{background:var(--yellow)}
+    .tag.dark{background:var(--ink);color:var(--white)}
+    .status{padding:5px 10px;background:var(--cream);font-size:11px;white-space:nowrap}
+    .status.active{background:var(--ink);color:var(--white)}
+    .status.done{background:var(--yellow);color:var(--ink)}
+
+    .field{margin-bottom:14px}
+    .field label{display:block;margin-bottom:6px;font-size:13px;font-weight:800}
+    input,select,textarea{
+      width:100%;
+      padding:14px 16px;
+      border:1.5px solid var(--oat);
+      border-radius:16px;
+      background:var(--white);
+      outline:none;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+    textarea{resize:vertical}
+
+    .announcement{
+      overflow:hidden;
+      padding:8px 0;
+      background:var(--ink);
+      color:var(--white);
+      font:500 11px/1.3 var(--mono);
+      white-space:nowrap;
+    }
+    .announcement-track{display:flex;width:max-content;gap:60px;animation:marquee 24s linear infinite}
+    .announcement span{color:var(--yellow)}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      height:72px;
+      border-bottom:1px solid var(--ink);
+      background:rgba(255,246,210,.94);
+      backdrop-filter:blur(14px);
+    }
+    .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font:800 23px/1 var(--slab)}
+    .brand-mark{width:36px;height:36px;flex:none}
+    .nav-links{display:flex;gap:22px;font-size:14px;font-weight:800}
+    .nav-links a{padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+    .nav-links a:hover{border-bottom-color:var(--yellow)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .menu-toggle{display:none;width:43px;height:43px;place-items:center;border:1px solid var(--ink);border-radius:999px;background:var(--yellow)}
+
+    .hf-stage{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.68;
+      mix-blend-mode:multiply;
+    }
+    .hf-transition{
+      position:fixed;
+      inset:0;
+      z-index:999;
+      display:grid;
+      place-items:center;
+      background:var(--ink);
+      color:var(--yellow);
+      font:800 clamp(44px,10vw,120px)/1 var(--slab);
+      transform:scaleY(0);
+      transform-origin:bottom;
+      pointer-events:none;
+    }
+    main,.nav,.announcement,.footer,.toast,.modal{position:relative;z-index:1}
+
+    .hero{
+      position:relative;
+      min-height:calc(100vh - 104px);
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      padding:50px 0 65px;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:42px}
+    .hero-title{margin:20px 0}
+    .hero-title span{position:relative;display:inline-block;z-index:1}
+    .hero-title span:after{
+      content:"";
+      position:absolute;
+      left:-3%;right:-3%;bottom:8%;
+      z-index:-1;
+      height:24%;
+      background:var(--yellow);
+      transform-origin:left;
+      animation:wipe 1.1s .6s var(--ease) both;
+    }
+    @keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .hero-lead{max-width:610px;font-size:18px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 17px}
+    .proof{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+    .proof-dot{width:10px;height:10px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);animation:pulseDot 1.8s infinite}
+    @keyframes pulseDot{50%{transform:scale(1.35)}}
+
+    .africa-panel{
+      position:relative;
+      min-height:590px;
+      border:1px solid var(--ink);
+      border-radius:30px;
+      background:var(--white);
+      overflow:hidden;
+      box-shadow:0 18px 0 rgba(0,0,0,.06);
+    }
+    .africa-panel svg{width:100%;height:100%}
+    .float-card{
+      position:absolute;
+      left:22px;
+      right:22px;
+      bottom:22px;
+      padding:18px;
+      border:1px solid var(--ink);
+      border-radius:20px;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(10px);
+      cursor:pointer;
+      transition:transform .25s var(--ease);
+    }
+    .float-card:hover{transform:translateY(-4px)}
+    .route-top{display:flex;align-items:center;justify-content:space-between;gap:13px}
+    .route-line{height:8px;margin:16px 0 8px;border:1px solid var(--ink);border-radius:999px;background:var(--cream);overflow:hidden}
+    .route-line span{display:block;height:100%;width:72%;background:var(--yellow);animation:routePulse 2.4s ease-in-out infinite}
+    @keyframes routePulse{50%{width:91%}}
+
+    .proof-strip{
+      overflow:hidden;
+      padding:20px 0;
+      border-block:1px solid var(--ink);
+      background:var(--yellow);
+      font:800 17px/1 var(--slab);
+      white-space:nowrap;
+    }
+    .proof-track{display:flex;width:max-content;gap:40px;animation:marquee 30s linear infinite}
+
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:38px}
+    .section-head p{max-width:490px}
+    .feature-card{min-height:235px}
+    .feature-card h3{margin:15px 0 10px}
+    .icon-box{
+      display:grid;
+      place-items:center;
+      width:45px;height:45px;
+      border:1px solid var(--ink);
+      border-radius:14px;
+      background:var(--yellow);
+      font:800 14px var(--mono);
+    }
+    .price-card .btn{width:100%;margin-top:18px}
+
+    .auth-shell{width:min(540px,calc(100% - 34px));margin:55px auto 90px}
+    .auth-card h2{margin:18px 0 9px;font-size:39px}
+    .separator{display:flex;align-items:center;gap:11px;margin:18px 0;color:var(--char);font-size:12px}
+    .separator:before,.separator:after{content:"";height:1px;flex:1;background:var(--oat)}
+    .oauth-choice{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin:15px 0;
+    }
+    .role-card{
+      padding:14px;
+      border:1.5px solid var(--oat);
+      border-radius:16px;
+      background:var(--white);
+      font-weight:800;
+      text-align:left;
+    }
+    .role-card.active{border-color:var(--ink);background:var(--yellow)}
+
+    .app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}
+    .app-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px}
+    .sidebar{position:sticky;top:95px;height:max-content;display:flex;flex-direction:column;gap:6px}
+    .side-btn{
+      width:100%;
+      padding:12px 17px;
+      border:1px solid transparent;
+      border-radius:999px;
+      background:transparent;
+      text-align:left;
+      font-weight:800;
+    }
+    .side-btn:hover{border-color:var(--ink)}
+    .side-btn.active{background:var(--ink);color:var(--white)}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+    .kpi{padding:21px;border:1px solid var(--ink);border-radius:20px;background:var(--white)}
+    .kpi-value{font:500 clamp(22px,3vw,30px) var(--mono)}
+    .kpi-label{margin-top:4px;color:var(--char);font-size:12px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{padding:11px 8px;border-bottom:1px solid var(--ink);color:var(--char);font-size:10px;text-transform:uppercase;text-align:left}
+    td{padding:13px 8px;border-bottom:1px solid var(--oat);vertical-align:middle}
+    .empty{padding:42px 22px;border:1px dashed var(--ink);border-radius:20px;text-align:center}
+    .timeline-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--oat)}
+    .timeline-dot{width:13px;height:13px;margin-top:4px;flex:none;border:1px solid var(--ink);border-radius:50%;background:var(--yellow)}
+    .quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+    .mission-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px}
+
+    .ai-answer{min-height:140px}
+    .ai-command{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0}
+    .engine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .engine-mini{padding:18px;border:1px solid var(--ink);border-radius:17px;background:var(--cream)}
+    .engine-score{font:500 25px var(--mono)}
+
+    .legal{max-width:820px}
+    .legal h3{margin:30px 0 10px;font-size:22px}
+    .legal p,.legal li{color:var(--char)}
+    .legal ul{margin:8px 0 0 20px}
+    .legal .updated{font-family:var(--mono);font-size:12px}
+    details{border:1px solid var(--ink);border-radius:16px;background:var(--white);margin-bottom:10px;overflow:hidden}
+    summary{padding:16px 20px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";font:800 20px var(--mono)}
+    details[open] summary:after{content:"–"}
+    details p{padding:0 20px 18px;color:var(--char)}
+
+    .toast{
+      position:fixed;
+      left:50%;bottom:22px;
+      z-index:800;
+      max-width:calc(100% - 30px);
+      padding:13px 20px;
+      border:1px solid var(--yellow);
+      border-radius:999px;
+      background:var(--ink);
+      color:var(--white);
+      text-align:center;
+      opacity:0;
+      transform:translate(-50%,30px);
+      pointer-events:none;
+      transition:.3s var(--ease);
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:400;
+      display:none;
+      place-items:center;
+      padding:18px;
+      background:rgba(0,0,0,.64);
+      backdrop-filter:blur(8px);
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(640px,100%);
+      max-height:88vh;
+      overflow:auto;
+      padding:30px;
+      border:1px solid var(--ink);
+      border-radius:22px;
+      background:var(--cream);
+    }
+
+    .footer{padding:56px 0 28px;background:var(--ink);color:var(--white)}
+    .footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px}
+    .footer a{display:block;width:max-content;margin:8px 0;color:var(--oat);font-size:14px;transition:color .2s}
+    .footer a:hover{color:var(--yellow)}
+    .footer .brand{color:var(--white)}
+    .footer-bottom{display:flex;justify-content:space-between;gap:18px;margin-top:42px;padding-top:18px;border-top:1px solid #333;color:var(--char);font-size:12px}
+    .footer-bottom a{display:inline;margin:0 0 0 14px;font-size:12px}
+
+    .hf-reveal{opacity:0;transform:translateY(26px) scale(.98);filter:blur(8px)}
+    .hf-reveal.in{animation:hfReveal .84s var(--ease) forwards}
+    .hf-delay-1{animation-delay:.08s}.hf-delay-2{animation-delay:.16s}.hf-delay-3{animation-delay:.24s}.hf-delay-4{animation-delay:.32s}
+    @keyframes hfReveal{to{opacity:1;transform:none;filter:blur(0)}}
+
+    @media(max-width:1000px){
+      .nav-links{display:none}
+      .menu-toggle{display:grid}
+      .nav-links.open{
+        position:absolute;
+        top:72px;left:0;right:0;
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        padding:24px;
+        border-bottom:1px solid var(--ink);
+        background:var(--cream);
+      }
+      .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:800px){
+      .hero{min-height:auto}
+      .hero-grid,.app-layout,.grid-2,.grid-3{grid-template-columns:1fr}
+      .africa-panel{min-height:520px}
+      .section-head{display:block}
+      .section-head p{margin-top:14px}
+      .sidebar{position:static;flex-direction:row;overflow:auto;padding-bottom:4px}
+      .side-btn{width:auto;flex:none}
+      .engine-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:540px){
+      .shell{width:calc(100% - 28px)}
+      .nav-actions .btn-white{display:none}
+      .hero-title{font-size:43px}
+      .africa-panel{min-height:460px}
+      .kpi-grid,.grid-4,.engine-grid,.oauth-choice{grid-template-columns:1fr}
+      .app-head,.mission-footer{align-items:flex-start;flex-direction:column}
+      .ai-command{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column}
+      .footer-bottom a{margin:0 14px 0 0}
+      .card{padding:23px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      .hf-stage{display:none}
+      .hf-reveal{opacity:1;transform:none;filter:none}
+    }
+  </style>
+</head>
+
+<body>
+  <canvas class="hf-stage" id="hfStage" aria-hidden="true"></canvas>
+  <div class="hf-transition" id="hfTransition">LIVRAKO</div>
+
+  <div class="announcement">
+    <div class="announcement-track">
+      <div>MOVE SMARTER. <span>DELIVER FASTER.</span> · ABIDJAN · DAKAR · COTONOU · LOMÉ · DOUALA ·</div>
+      <div>MOVE SMARTER. <span>DELIVER FASTER.</span> · ABIDJAN · DAKAR · COTONOU · LOMÉ · DOUALA ·</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#/">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="#FFD801" stroke="#000" stroke-width="2"/>
+          <path d="M9 29 20 8l11 21" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="24" r="4" fill="#000"/>
+        </svg>
+        LIVRAKO
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#/">Accueil</a>
+        <a href="#/#solutions">Solutions</a>
+        <a href="#/#ai">IA</a>
+        <a href="#/#pricing">Tarifs</a>
+        <a href="#/track">Suivi</a>
+        <a href="#/help">Aide</a>
+      </div>
+
+      <div class="nav-actions" id="navActions"></div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view active" id="view-home">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div>
+            <a class="tag yellow hf-reveal" href="#/#solutions">Smart African Logistics Platform</a>
+            <h1 class="hero-title hf-reveal hf-delay-1">La logistique africaine entre dans une <span>nouvelle dimension.</span></h1>
+            <p class="hero-lead muted hf-reveal hf-delay-2">LIVRAKO connecte entreprises, commerçants, transporteurs et livreurs dans un écosystème intelligent conçu pour simplifier chaque livraison.</p>
+            <div class="hero-actions hf-reveal hf-delay-3">
+              <a class="btn btn-primary" href="#/signup">Commencer gratuitement</a>
+              <a class="btn btn-white" href="#/#ai">Découvrir LIVRAKO AI</a>
+            </div>
+            <div class="proof hf-reveal hf-delay-4"><span class="proof-dot"></span><span id="cloudState">Connexion sécurisée en cours...</span></div>
+          </div>
+
+          <div class="africa-panel hf-reveal hf-delay-2" data-hf-tilt>
+            <svg viewBox="0 0 700 760" role="img" aria-label="Livreur africain LIVRAKO en milieu urbain">
+              <rect width="700" height="760" fill="#FFF6D2"/>
+              <circle cx="552" cy="118" r="88" fill="#FFD801" stroke="#000" stroke-width="2"/>
+              <path d="M0 286c88-34 141-18 215-43 89-30 144 5 227-23 92-31 169-13 258-47v280H0Z" fill="#FFF" stroke="#000" stroke-width="2"/>
+              <g stroke="#000" stroke-width="2">
+                <rect x="35" y="303" width="78" height="180" rx="4" fill="#FFD801"/>
+                <path d="M55 327h38M55 357h38M55 387h38M55 417h38"/>
+                <rect x="133" y="338" width="82" height="145" fill="#FFF6D2"/>
+                <path d="M151 365h45M151 395h45M151 425h45"/>
+                <path d="M245 483V252h82v231" fill="#000"/>
+                <path d="M263 282h45M263 318h45M263 354h45M263 390h45M263 426h45" stroke="#FFD801"/>
+                <path d="M452 483V276l52-40 52 40v207" fill="#FFF"/>
+                <path d="M480 301h48M480 337h48M480 373h48M480 409h48"/>
+                <rect x="583" y="344" width="82" height="139" fill="#FFF6D2"/>
+              </g>
+              <path d="M0 483H700V760H0Z" fill="#000"/>
+              <path d="M0 538c175-42 342-35 700 25v197H0Z" fill="#FFD801" stroke="#000" stroke-width="2"/>
+              <path d="M0 622c212-57 430-47 700 12" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="35 22"/>
+              <g transform="translate(128 470)">
+                <ellipse cx="169" cy="183" rx="155" ry="18" fill="#000" opacity=".18"/>
+                <circle cx="74" cy="156" r="48" fill="#FFF" stroke="#000" stroke-width="8"/>
+                <circle cx="271" cy="156" r="48" fill="#FFF" stroke="#000" stroke-width="8"/>
+                <circle cx="74" cy="156" r="9" fill="#FFD801" stroke="#000" stroke-width="4"/>
+                <circle cx="271" cy="156" r="9" fill="#FFD801" stroke="#000" stroke-width="4"/>
+                <path d="M74 156 135 93l49 63H74Zm61-63h67l69 63h-87" fill="none" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+                <path d="M132 94h75l23 45H170Z" fill="#FFF6D2" stroke="#000" stroke-width="6"/>
+                <rect x="195" y="25" width="96" height="76" rx="10" fill="#FFD801" stroke="#000" stroke-width="6"/>
+                <text x="243" y="59" text-anchor="middle" font-family="DM Sans" font-size="15" font-weight="800">LIVRAKO</text>
+                <path d="M243 68v20M232 79h22" stroke="#000" stroke-width="4"/>
+                <path d="M162 74c13-38 29-59 60-64" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="230" cy="2" r="25" fill="#6B3F25" stroke="#000" stroke-width="5"/>
+                <path d="M208-3c11-27 44-24 52-2" fill="#000"/>
+                <path d="M190 98c-3-39 5-65 27-83 24 11 39 34 38 70" fill="#FFF" stroke="#000" stroke-width="6"/>
+                <path d="M218 30h31v43h-31Z" fill="#FFD801" stroke="#000" stroke-width="4"/>
+                <path d="M203 65 165 97M246 69l-2 36" fill="none" stroke="#6B3F25" stroke-width="12" stroke-linecap="round"/>
+                <path d="m202 101-31 40M244 104l-23 48" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+              </g>
+            </svg>
+
+            <a class="float-card" href="#/track?code=LVK-2026-000148" title="Suivre cette commande">
+              <div class="route-top">
+                <div>
+                  <div class="small muted">Commande en direct · cliquer pour suivre</div>
+                  <strong class="mono">LVK-2026-000148</strong>
+                </div>
+                <span class="status active">En transit</span>
+              </div>
+              <div class="route-line"><span></span></div>
+              <div class="route-top small"><span>Cocody</span><span class="muted">8,4 km · 24 min</span><span>Yopougon</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="proof-strip">
+        <div class="proof-track">
+          <span>GOOGLE LOGIN · SMART DISPATCH · ROUTE AI · SUIVI PUBLIC · MOBILE MONEY READY · SUPABASE ·</span>
+          <span>GOOGLE LOGIN · SMART DISPATCH · ROUTE AI · SUIVI PUBLIC · MOBILE MONEY READY · SUPABASE ·</span>
+        </div>
+      </div>
+
+      <section class="section" id="solutions">
+        <div class="shell">
+          <div class="section-head hf-reveal">
+            <div>
+              <div class="eyebrow">Écosystème</div>
+              <h2>Tout votre univers logistique. Une seule plateforme.</h2>
+            </div>
+            <p class="muted">Entreprise, livreur, suivi public, administration, IA opérationnelle et connexion Supabase intégrée.</p>
+          </div>
+
+          <div class="grid grid-4">
+            <a class="card feature-card hf-reveal" href="#/signup?role=business" data-hf-tilt><div class="icon-box">B2B</div><h3>Business</h3><p class="muted">Créez des livraisons, calculez les tarifs et suivez les missions.</p><span class="card-cta">Ouvrir un compte entreprise →</span></a>
+            <a class="card feature-card hf-reveal hf-delay-1" href="#/signup?role=driver" data-hf-tilt><div class="icon-box">DRV</div><h3>Driver</h3><p class="muted">Acceptez les missions, changez les statuts et suivez les revenus.</p><span class="card-cta">Devenir livreur partenaire →</span></a>
+            <a class="card feature-card hf-reveal hf-delay-2" href="#/track" data-hf-tilt><div class="icon-box">TRK</div><h3>Track</h3><p class="muted">Le client suit son colis avec un code public sécurisé.</p><span class="card-cta">Suivre un colis →</span></a>
+            <a class="card feature-card yellow hf-reveal hf-delay-3" href="#/business?panel=ai" data-hf-tilt><div class="icon-box" style="background:#fff">AI</div><h3>LIVRAKO AI</h3><p>Dispatch, ETA, anomalies, coûts et recommandations simples.</p><span class="card-cta">Ouvrir le cockpit IA →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ai">
+        <div class="shell">
+          <div class="section-head hf-reveal">
+            <div>
+              <div class="eyebrow">LIVRAKO AI</div>
+              <h2>Une IA utile dès la première livraison.</h2>
+            </div>
+            <p class="muted">Les données IA sont calculées depuis les commandes disponibles. Aucune position GPS n’est inventée.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <a class="card dark hf-reveal" href="#/business?panel=ai" data-hf-tilt><h3>Smart Dispatch</h3><p class="muted">Classe les livreurs selon disponibilité, ville et charge active.</p><span class="card-cta">Essayer →</span></a>
+            <a class="card yellow hf-reveal hf-delay-1" href="#/business?panel=ai" data-hf-tilt><h3>Route AI</h3><p>Trie les livraisons pour réduire les trajets inutiles.</p><span class="card-cta">Essayer →</span></a>
+            <a class="card dark hf-reveal hf-delay-2" href="#/business?panel=ai" data-hf-tilt><h3>Anomaly Guard</h3><p class="muted">Signale retards, statuts bloqués et prix atypiques.</p><span class="card-cta">Essayer →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="shell">
+          <div class="section-head hf-reveal">
+            <div>
+              <div class="eyebrow">Tarifs</div>
+              <h2>Freemium simple pour démarrer.</h2>
+            </div>
+            <p class="muted">Les abonnements payants seront activés dès que le paiement Mobile Money sera vérifié. Le plan Free est disponible dès maintenant.</p>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card price-card hf-reveal" data-hf-tilt><span class="tag">Free</span><h3 style="margin:18px 0">0 €</h3><p class="muted">20 livraisons/mois, suivi public, dashboard standard.</p><a class="btn btn-primary btn-small" href="#/signup?plan=free">Commencer gratuitement</a></article>
+            <article class="card price-card hf-reveal hf-delay-1" data-hf-tilt><span class="tag">Starter</span><h3 style="margin:18px 0">4,99 €</h3><p class="muted">Clients, historique avancé et notifications.</p><a class="btn btn-dark btn-small" href="#/signup?plan=starter">Choisir Starter</a></article>
+            <article class="card price-card yellow hf-reveal hf-delay-2" data-hf-tilt><span class="tag dark">Pro</span><h3 style="margin:18px 0">9,99 €</h3><p>IA, équipes, exports et rapports avancés.</p><a class="btn btn-dark btn-small" href="#/signup?plan=pro">Choisir Pro</a></article>
+            <article class="card price-card hf-reveal hf-delay-3" data-hf-tilt><span class="tag">Business</span><h3 style="margin:18px 0">24,99 €</h3><p class="muted">Flotte, API, support prioritaire et automatisations.</p><a class="btn btn-dark btn-small" href="#/signup?plan=business">Choisir Business</a></article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-login">
+      <div class="auth-shell">
+        <div class="card auth-card hf-reveal" data-hf-tilt>
+          <span class="tag yellow">Connexion</span>
+          <h2>Accéder à LIVRAKO</h2>
+          <p class="muted" style="margin-bottom:20px">Connectez-vous avec Google ou par email.</p>
+
+          <button class="btn btn-white" style="width:100%" onclick="googleAuth('login')">
+            Continuer avec Google
+          </button>
+
+          <div class="separator">ou</div>
+
+          <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="vous@entreprise.com"></div>
+          <div class="field"><label>Mot de passe</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="8 caractères minimum"></div>
+
+          <button class="btn btn-primary" style="width:100%" onclick="login()">Connexion</button>
+
+          <p class="small muted" style="margin-top:15px">Nouveau ? <a href="#/signup" style="text-decoration:underline">Créer un compte</a> · <a href="#/help" style="text-decoration:underline">Besoin d’aide ?</a></p>
+          <button class="btn btn-white btn-small" style="width:100%;margin-top:12px" onclick="loadDemo()">Charger une démo locale</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-signup">
+      <div class="auth-shell">
+        <div class="card auth-card hf-reveal" data-hf-tilt>
+          <span class="tag yellow">Compte gratuit</span>
+          <h2>Créer un compte</h2>
+          <p class="muted" style="margin-bottom:18px">Choisissez votre profil, puis créez votre compte.</p>
+          <div id="signupPlanTag" style="display:none;margin-bottom:14px"></div>
+
+          <div class="oauth-choice" id="roleCards">
+            <button class="role-card active" data-role="business" onclick="selectSignupRole('business')">Entreprise</button>
+            <button class="role-card" data-role="driver" onclick="selectSignupRole('driver')">Livreur</button>
+            <button class="role-card" data-role="carrier" onclick="selectSignupRole('carrier')">Transporteur</button>
+            <button class="role-card" data-role="client" onclick="selectSignupRole('client')">Client</button>
+          </div>
+
+          <input type="hidden" id="signupRole" value="business">
+
+          <div class="field"><label>Nom ou entreprise</label><input id="signupName" autocomplete="name" placeholder="Boutique Awa"></div>
+          <div class="grid grid-2">
+            <div class="field"><label>Ville</label><input id="signupCity" placeholder="Abidjan"></div>
+            <div class="field"><label>Téléphone</label><input id="signupPhone" placeholder="+225 07 00 00 00 00"></div>
+          </div>
+
+          <div id="driverFields" style="display:none">
+            <div class="grid grid-2">
+              <div class="field"><label>Véhicule</label><select id="signupVehicle"><option>Moto</option><option>Scooter</option><option>Tricycle</option><option>Voiture</option><option>Camionnette</option><option>Camion</option></select></div>
+              <div class="field"><label>Immatriculation</label><input id="signupPlate" placeholder="4521 GH 01"></div>
+            </div>
+          </div>
+
+          <button class="btn btn-white" style="width:100%;margin:6px 0 2px" onclick="googleAuth('signup')">
+            Créer avec Google
+          </button>
+
+          <div class="separator">ou</div>
+
+          <div class="field"><label>Email</label><input id="signupEmail" type="email" autocomplete="email" placeholder="vous@entreprise.com"></div>
+          <div class="field"><label>Mot de passe</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></div>
+
+          <button class="btn btn-primary" style="width:100%" onclick="signup()">Créer mon compte</button>
+          <p class="small muted" style="margin-top:14px">En créant un compte, vous acceptez les <a href="#/terms" style="text-decoration:underline">Conditions générales</a> et la <a href="#/privacy" style="text-decoration:underline">Politique de confidentialité</a>.</p>
+          <p class="small muted" style="margin-top:8px">Déjà inscrit ? <a href="#/login" style="text-decoration:underline">Connexion</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-business">
+      <div class="shell section" style="padding-top:45px">
+        <div class="app-head">
+          <div>
+            <div class="eyebrow">LIVRAKO Business</div>
+            <h2 style="font-size:38px">Espace entreprise</h2>
+            <p class="muted small" id="businessHello"></p>
+          </div>
+          <button class="btn btn-primary" onclick="setBusinessPanel('new')">Nouvelle livraison</button>
+        </div>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <button class="side-btn active" data-business="dashboard" onclick="setBusinessPanel('dashboard')">Vue générale</button>
+            <button class="side-btn" data-business="orders" onclick="setBusinessPanel('orders')">Livraisons</button>
+            <button class="side-btn" data-business="new" onclick="setBusinessPanel('new')">Créer</button>
+            <button class="side-btn" data-business="ai" onclick="setBusinessPanel('ai')">LIVRAKO AI</button>
+          </aside>
+          <div id="businessContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-driver">
+      <div class="shell section" style="padding-top:45px">
+        <div class="app-head">
+          <div>
+            <div class="eyebrow">LIVRAKO Driver</div>
+            <h2 style="font-size:38px">Espace livreur</h2>
+            <p class="muted small" id="driverHello"></p>
+          </div>
+          <button class="btn btn-primary" id="availabilityButton" onclick="toggleAvailability()">Disponible</button>
+        </div>
+        <div id="driverContent"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-admin">
+      <div class="shell section" style="padding-top:45px">
+        <div class="app-head">
+          <div>
+            <div class="eyebrow">LIVRAKO Admin</div>
+            <h2 style="font-size:38px">Tour de contrôle</h2>
+            <p class="muted small">Comptes, livreurs, livraisons et connexion Supabase.</p>
+          </div>
+          <button class="btn btn-white" onclick="exportOrders()">Exporter CSV</button>
+        </div>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <button class="side-btn active" data-admin="overview" onclick="setAdminPanel('overview')">Vue générale</button>
+            <button class="side-btn" data-admin="users" onclick="setAdminPanel('users')">Utilisateurs</button>
+            <button class="side-btn" data-admin="setup" onclick="setAdminPanel('setup')">Supabase</button>
+          </aside>
+          <div id="adminContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-track">
+      <div class="shell section">
+        <span class="tag yellow">LIVRAKO Track</span>
+        <h2 style="margin:20px 0 10px">Suivre un colis</h2>
+        <p class="muted">Saisissez le code de suivi. Les données personnelles sensibles restent masquées.</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;max-width:660px;margin-top:25px">
+          <input id="trackCode" class="mono" placeholder="LVK-2026-000001" style="flex:1;min-width:230px" onkeydown="if(event.key==='Enter')trackOrder()">
+          <button class="btn btn-primary" onclick="trackOrder()">Rechercher</button>
+        </div>
+
+        <div id="trackResult" style="margin-top:30px"></div>
+        <p class="small muted" style="margin-top:26px">Un problème avec une livraison ? <a href="#/help" style="text-decoration:underline">Consulter le centre d’aide</a> ou écrire à <a href="mailto:contact@livrako.com" style="text-decoration:underline">contact@livrako.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-help">
+      <div class="shell section legal">
+        <span class="tag yellow">Centre d’aide</span>
+        <h2 style="margin:20px 0 10px">Questions fréquentes</h2>
+        <p class="muted" style="margin-bottom:28px">Les réponses essentielles pour démarrer avec LIVRAKO.</p>
+
+        <details open><summary>Comment créer ma première livraison ?</summary><p>Créez un compte Entreprise, ouvrez l’onglet Créer dans votre espace, renseignez le destinataire, les adresses et le colis. Le tarif est calculé automatiquement et la mission est publiée aux livreurs disponibles.</p></details>
+        <details><summary>Comment suivre un colis ?</summary><p>Chaque livraison reçoit un code au format LVK-ANNÉE-000001. Saisissez-le sur la page Suivi. Les informations personnelles du livreur et du destinataire ne sont jamais affichées publiquement.</p></details>
+        <details><summary>Comment devenir livreur partenaire ?</summary><p>Inscrivez-vous avec le profil Livreur, indiquez votre véhicule et votre ville. Votre compte est validé par l’administration avant de pouvoir accepter des missions.</p></details>
+        <details><summary>Comment est calculé le tarif ?</summary><p>Base de 1 000 FCFA, plus 250 FCFA par kilomètre, plus 120 FCFA par kilo au-delà de 5 kg. Une livraison Express est majorée de 50 %, une livraison programmée de 10 %. Le montant est arrondi aux 50 FCFA. Le livreur perçoit 80 % du prix.</p></details>
+        <details><summary>Quels moyens de paiement sont disponibles ?</summary><p>Le plan Free est utilisable sans paiement. Mobile Money (Orange Money, MTN MoMo, Wave) et cartes bancaires seront affichés comme disponibles uniquement lorsque l’intégration sera vérifiée dans votre pays.</p></details>
+        <details><summary>Dans quelles villes LIVRAKO est-il disponible ?</summary><p>LIVRAKO démarre en Afrique francophone (Abidjan, Dakar, Cotonou, Lomé, Douala) et s’ouvre progressivement à d’autres villes. Tout compte peut être créé dès maintenant.</p></details>
+        <details><summary>Mes données sont-elles sécurisées ?</summary><p>Les données d’une entreprise ne sont jamais accessibles à une autre. L’authentification et la base de données sont gérées par Supabase avec des règles d’accès par utilisateur. Voir la Politique de confidentialité.</p></details>
+
+        <div class="card yellow" style="margin-top:30px">
+          <h3 style="margin:0 0 8px">Toujours bloqué ?</h3>
+          <p style="color:#000">Écrivez-nous, nous répondons sous 24 h ouvrées.</p>
+          <div class="quick-actions">
+            <a class="btn btn-dark btn-small" href="mailto:contact@livrako.com?subject=Aide%20LIVRAKO">Écrire à contact@livrako.com</a>
+            <a class="btn btn-white btn-small" href="#/track">Suivre un colis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-terms">
+      <div class="shell section legal">
+        <span class="tag yellow">Juridique</span>
+        <h2 style="margin:20px 0 10px">Conditions générales d’utilisation</h2>
+        <p class="updated muted">Dernière mise à jour : 9 décembre 2026</p>
+
+        <h3>1. Objet</h3>
+        <p>LIVRAKO est une plateforme logistique qui met en relation des entreprises, commerçants, transporteurs et livreurs indépendants pour la création, l’affectation et le suivi de livraisons. LIVRAKO fournit l’outil technique ; le transport est exécuté par les livreurs et transporteurs partenaires.</p>
+
+        <h3>2. Création de compte</h3>
+        <p>L’utilisateur choisit un profil (Entreprise, Livreur, Transporteur ou Client) et s’engage à fournir des informations exactes. Les comptes Livreur et Transporteur sont soumis à une validation administrative avant activation. Chaque utilisateur est responsable de la confidentialité de ses identifiants.</p>
+
+        <h3>3. Services et formules</h3>
+        <p>La formule Free permet jusqu’à 20 livraisons par mois. Les formules Starter, Pro et Business sont des abonnements mensuels dont les prix sont affichés sur la page Tarifs et peuvent être adaptés par pays et par devise. Une formule payante n’est facturée qu’une fois un moyen de paiement vérifié et activé.</p>
+
+        <h3>4. Tarification des livraisons</h3>
+        <p>Le prix d’une livraison est calculé automatiquement selon la distance, le poids et le type de livraison. Il est affiché avant validation. Le livreur perçoit 80 % du prix ; LIVRAKO conserve 20 % au titre de commission de plateforme.</p>
+
+        <h3>5. Obligations des utilisateurs</h3>
+        <ul>
+          <li>Ne pas expédier de produits illicites, dangereux ou interdits par la loi du pays concerné.</li>
+          <li>Fournir des adresses, points de repère et numéros de téléphone exacts.</li>
+          <li>Pour les livreurs : respecter le code de la route, remettre le colis contre code OTP et signaler tout incident.</li>
+        </ul>
+
+        <h3>6. Preuve de livraison et litiges</h3>
+        <p>Une livraison est réputée terminée lorsque le code OTP du destinataire est validé. Tout litige doit être signalé à contact@livrako.com dans les 48 heures suivant la livraison.</p>
+
+        <h3>7. Responsabilité</h3>
+        <p>LIVRAKO met en œuvre des moyens raisonnables pour assurer la disponibilité du service mais ne garantit pas une absence totale d’interruption. Les estimations fournies par LIVRAKO AI (délais, regroupements, anomalies) sont indicatives et ne constituent pas des positions GPS réelles ni des engagements contractuels.</p>
+
+        <h3>8. Suspension et résiliation</h3>
+        <p>LIVRAKO peut suspendre un compte en cas de fraude, d’usage abusif ou de non-respect des présentes conditions. L’utilisateur peut supprimer son compte à tout moment en écrivant à contact@livrako.com.</p>
+
+        <h3>9. Droit applicable</h3>
+        <p>Les présentes conditions sont régies par le droit du pays d’immatriculation de la société éditrice de LIVRAKO. Cette clause sera complétée avec la raison sociale, le numéro d’immatriculation et l’adresse du siège dès l’enregistrement de la société.</p>
+
+        <p style="margin-top:30px"><a href="#/privacy" style="text-decoration:underline">Lire la Politique de confidentialité</a> · <a href="#/help" style="text-decoration:underline">Centre d’aide</a></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-privacy">
+      <div class="shell section legal">
+        <span class="tag yellow">Juridique</span>
+        <h2 style="margin:20px 0 10px">Politique de confidentialité</h2>
+        <p class="updated muted">Dernière mise à jour : 9 décembre 2026</p>
+
+        <h3>1. Données collectées</h3>
+        <ul>
+          <li>Compte : nom, email, téléphone, ville, rôle, mot de passe chiffré ou identifiant Google.</li>
+          <li>Livreurs : type de véhicule, immatriculation, statut de validation.</li>
+          <li>Livraisons : adresses de collecte et de destination, points de repère, description du colis, nom et téléphone du destinataire, historique des statuts.</li>
+          <li>Position GPS : uniquement avec l’autorisation explicite du livreur et seulement pendant une mission active.</li>
+        </ul>
+
+        <h3>2. Finalités</h3>
+        <p>Créer et exécuter les livraisons, affecter les livreurs, calculer les tarifs, permettre le suivi public par code, produire des statistiques pour le compte connecté et assurer la sécurité de la plateforme.</p>
+
+        <h3>3. Suivi public</h3>
+        <p>La page de suivi affiche uniquement la référence, le statut, le type de livraison, la destination et l’historique des étapes. Le nom, le téléphone du destinataire et l’identité du livreur ne sont jamais exposés publiquement.</p>
+
+        <h3>4. Hébergement et sous-traitants</h3>
+        <p>Les données sont hébergées par Supabase (base de données PostgreSQL et authentification). La connexion Google est opérée par Google LLC lorsque l’utilisateur choisit ce mode. Aucune donnée n’est vendue à des tiers.</p>
+
+        <h3>5. Isolation des données</h3>
+        <p>Des règles d’accès par ligne (Row Level Security) garantissent qu’une entreprise n’accède qu’à ses propres commandes, qu’un livreur ne voit que ses missions et les missions ouvertes, et que l’administration est réservée aux comptes habilités.</p>
+
+        <h3>6. Durée de conservation</h3>
+        <p>Les données de compte sont conservées tant que le compte est actif. L’historique des livraisons est conservé 24 mois à des fins comptables et de gestion des litiges, puis anonymisé.</p>
+
+        <h3>7. Vos droits</h3>
+        <p>Vous pouvez demander l’accès, la rectification, la suppression ou l’export de vos données en écrivant à <a href="mailto:contact@livrako.com?subject=Donn%C3%A9es%20personnelles" style="text-decoration:underline">contact@livrako.com</a>. Réponse sous 30 jours.</p>
+
+        <h3>8. Cookies et stockage local</h3>
+        <p>LIVRAKO utilise le stockage local du navigateur pour maintenir la session et, en mode démo, pour conserver des données fictives. Aucun cookie publicitaire n’est déposé.</p>
+
+        <p style="margin-top:30px"><a href="#/terms" style="text-decoration:underline">Lire les Conditions générales</a> · <a href="#/help" style="text-decoration:underline">Centre d’aide</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#/">
+            <svg class="brand-mark" viewBox="0 0 40 40">
+              <rect x="1" y="1" width="38" height="38" rx="12" fill="#FFD801" stroke="#FFF" stroke-width="2"/>
+              <path d="M9 29 20 8l11 21" fill="none" stroke="#000" stroke-width="3"/>
+              <circle cx="20" cy="24" r="4"/>
+            </svg>
+            LIVRAKO
+          </a>
+          <p style="max-width:350px;margin-top:15px;color:#CCCBC7">Move Smarter. Deliver Faster.</p>
+          <p style="max-width:350px;margin-top:10px;color:#CCCBC7;font-size:13px">Smart African Logistics Platform. Abidjan · Dakar · Cotonou · Lomé · Douala.</p>
+        </div>
+        <div><h4>Produit</h4><a href="#/#solutions">Solutions</a><a href="#/#ai">LIVRAKO AI</a><a href="#/#pricing">Tarifs</a><a href="#/track">Suivi colis</a></div>
+        <div><h4>Compte</h4><a href="#/login">Connexion</a><a href="#/signup">Créer un compte</a><a href="#/signup?role=driver">Devenir livreur</a><a href="#/signup?role=business">Espace entreprise</a></div>
+        <div><h4>Support</h4><a href="#/help">Centre d’aide</a><a href="mailto:contact@livrako.com">contact@livrako.com</a><a href="#/terms">Conditions générales</a><a href="#/privacy">Confidentialité</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 LIVRAKO. Tous droits réservés.</span>
+        <span>Afrique · Logistique · IA <a href="#/terms">Conditions</a><a href="#/privacy">Confidentialité</a><a href="#/" onclick="scrollTo({top:0,behavior:'smooth'})">Haut de page</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL="https://ztnqpecqxsoshlyawjdx.supabase.co";
+    const SUPABASE_KEY="sb_publishable_XkXAeR4exjpuIQZlUw756w_lNu_JgHd";
+    const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{
+        persistSession:true,
+        detectSessionInUrl:true,
+        flowType:"pkce"
+      }
+    });
+
+    const STATUS={
+      pending:"En attente",
+      searching:"Recherche de livreur",
+      assigned:"Livreur affecté",
+      pickup:"En cours de collecte",
+      picked:"Colis récupéré",
+      transit:"En transit",
+      arrived:"Arrivé à destination",
+      delivered:"Livraison terminée",
+      failed:"Échec",
+      cancelled:"Annulée"
+    };
+
+    const PLANS={free:"Free · 0 €",starter:"Starter · 4,99 €/mois",pro:"Pro · 9,99 €/mois",business:"Business · 24,99 €/mois"};
+    const FLOW=["assigned","pickup","picked","transit","arrived","delivered"];
+    const ACTIVE=["assigned","pickup","picked","transit","arrived"];
+    let appUser=null;
+    let usingCloud=false;
+    let businessPanel="dashboard";
+    let adminPanel="overview";
+
+    const DB={
+      get(key,fallback){
+        try{
+          const raw=localStorage.getItem(key);
+          if(raw===null)return fallback;
+          const value=JSON.parse(raw);
+          return value===null?fallback:value;
+        }catch{return fallback}
+      },
+      set(key,value){localStorage.setItem(key,JSON.stringify(value))},
+      remove(key){localStorage.removeItem(key)}
+    };
+
+    const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    const val=key=>(document.getElementById(key)?.value||"").trim();
+    const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const money=value=>new Intl.NumberFormat("fr-FR").format(Math.round(Number(value)||0))+" FCFA";
+    const formatDate=value=>value?new Date(value).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+    const statusLabel=value=>STATUS[value]||value||"—";
+    const getUsers=()=>DB.get("livrako_users",[]);
+    const getOrdersLocal=()=>DB.get("livrako_orders",[]);
+    const saveUsers=users=>DB.set("livrako_users",users);
+    const saveOrders=orders=>DB.set("livrako_orders",orders);
+
+    function toast(message){
+      const element=document.getElementById("toast");
+      element.textContent=message;
+      element.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer=setTimeout(()=>element.classList.remove("show"),3300);
+    }
+
+    function openModal(content){
+      document.getElementById("modalContent").innerHTML=content;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal(){
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function selectSignupRole(role){
+      if(!["business","driver","carrier","client"].includes(role))role="business";
+      document.getElementById("signupRole").value=role;
+      document.querySelectorAll(".role-card").forEach(button=>button.classList.toggle("active",button.dataset.role===role));
+      document.getElementById("driverFields").style.display=["driver","carrier"].includes(role)?"block":"none";
+    }
+
+    function applySelectedPlan(plan){
+      const tag=document.getElementById("signupPlanTag");
+      if(!tag)return;
+      if(plan&&PLANS[plan]){
+        DB.set("livrako_selected_plan",plan);
+        tag.style.display="block";
+        tag.innerHTML=`<span class="tag ${plan==="free"?"yellow":"dark"}">Formule choisie : ${PLANS[plan]}</span>${plan!=="free"?`<p class="small muted" style="margin-top:8px">Vous démarrez en Free. La formule ${PLANS[plan].split(" · ")[0]} sera activée dès que le paiement sera disponible dans votre pays.</p>`:""}`;
+      }else{
+        tag.style.display="none";
+      }
+    }
+
+    function calculatePrice(distance,weight,type){
+      let price=1000+(Number(distance)||1)*250+Math.max((Number(weight)||1)-5,0)*120;
+      if(type==="express")price*=1.5;
+      if(type==="scheduled")price*=1.1;
+      return Math.round(price/50)*50;
+    }
+
+    function makeReference(){
+      const count=DB.get("livrako_counter",0)+1;
+      DB.set("livrako_counter",count);
+      return `LVK-${new Date().getFullYear()}-${String(count).padStart(6,"0")}`;
+    }
+
+    function normalizeOrder(row){
+      if(!row)return null;
+      return {
+        id:row.id||row.reference,
+        reference:row.reference,
+        businessId:row.business_id||row.businessId,
+        businessName:row.business_name||row.businessName||"Entreprise",
+        driverId:row.driver_id||row.driverId,
+        driverName:row.driver_name||row.driverName||row.driver?.profile?.full_name||"",
+        recipient:row.recipient_name||row.recipient,
+        phone:row.recipient_phone||row.phone,
+        from:row.pickup_address||row.from,
+        to:row.destination_address||row.to,
+        landmark:row.landmark||"",
+        description:row.package_description||row.description||"",
+        distance:Number(row.distance_km||row.distance||1),
+        weight:Number(row.package_weight||row.weight||1),
+        type:row.delivery_type||row.type||"standard",
+        price:Number(row.price||0),
+        driverEarning:Number(row.driver_earning||row.driverEarning||0),
+        commission:Number(row.platform_commission||row.commission||0),
+        otp:row.otp_code||row.otp||"",
+        city:row.city||"",
+        status:row.status,
+        createdAt:row.created_at||row.createdAt,
+        updatedAt:row.updated_at||row.updatedAt,
+        history:row.history||[]
+      };
+    }
+
+    async function googleAuth(mode){
+      const role=val("signupRole")||"business";
+      const intent={
+        mode,
+        role,
+        full_name:val("signupName"),
+        city:val("signupCity"),
+        phone:val("signupPhone"),
+        vehicle_type:val("signupVehicle"),
+        vehicle_plate:val("signupPlate"),
+        plan:DB.get("livrako_selected_plan","free"),
+        created_at:new Date().toISOString()
+      };
+
+      DB.set("livrako_oauth_intent",intent);
+      toast("Redirection Google...");
+
+      const redirectTo=location.origin+location.pathname+"#/auth-callback";
+      const {error}=await supabaseClient.auth.signInWithOAuth({
+        provider:"google",
+        options:{
+          redirectTo,
+          scopes:"openid email profile",
+          queryParams:{
+            access_type:"offline",
+            prompt:"select_account"
+          }
+        }
+      });
+
+      if(error){
+        toast("Google n’est pas encore activé dans Supabase. Utilise email pour l’instant.");
+      }
+    }
+
+    async function ensureCloudProfile(authUser){
+      const intent=DB.get("livrako_oauth_intent",null);
+      const meta=authUser.user_metadata||{};
+      const nameFromGoogle=meta.full_name||meta.name||authUser.email?.split("@")[0]||"Utilisateur";
+      const wantedRole=intent?.role||meta.role||"business";
+      const wantedName=intent?.full_name||nameFromGoogle;
+      const wantedCity=intent?.city||meta.city||"";
+      const wantedPhone=intent?.phone||meta.phone||"";
+
+      let profile=null;
+
+      const selected=await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id",authUser.id)
+        .maybeSingle();
+
+      if(!selected.error&&selected.data){
+        profile=selected.data;
+      }
+
+      if(!profile){
+        const insertPayload={
+          id:authUser.id,
+          role:wantedRole,
+          full_name:wantedName,
+          email:authUser.email||"",
+          phone:wantedPhone,
+          city:wantedCity,
+          verified:wantedRole==="driver"?false:true,
+          provider:"google"
+        };
+
+        const inserted=await supabaseClient
+          .from("profiles")
+          .insert(insertPayload)
+          .select()
+          .maybeSingle();
+
+        if(!inserted.error&&inserted.data){
+          profile=inserted.data;
+        }
+      }
+
+      if(profile&&intent){
+        const patch={
+          role:wantedRole,
+          full_name:wantedName||profile.full_name,
+          phone:wantedPhone||profile.phone,
+          city:wantedCity||profile.city,
+          provider:"google"
+        };
+
+        if(profile.role!==wantedRole||profile.full_name!==patch.full_name||profile.city!==patch.city||profile.phone!==patch.phone){
+          const updated=await supabaseClient
+            .from("profiles")
+            .update(patch)
+            .eq("id",authUser.id)
+            .select()
+            .maybeSingle();
+
+          if(!updated.error&&updated.data)profile=updated.data;
+        }
+      }
+
+      if(!profile){
+        profile={
+          id:authUser.id,
+          role:wantedRole,
+          full_name:wantedName,
+          email:authUser.email||"",
+          phone:wantedPhone,
+          city:wantedCity,
+          verified:wantedRole==="driver"?false:true,
+          provider:"google"
+        };
+      }
+
+      if(intent)DB.remove("livrako_oauth_intent");
+
+      return {
+        id:authUser.id,
+        cloudId:authUser.id,
+        role:profile.role||wantedRole,
+        name:profile.full_name||wantedName,
+        email:profile.email||authUser.email||"",
+        city:profile.city||wantedCity,
+        phone:profile.phone||wantedPhone,
+        plan:profile.plan||"free",
+        verified:profile.verified ?? (profile.role!=="driver"),
+        provider:"supabase",
+        available:true
+      };
+    }
+
+    async function loadCloudUser(authUser){
+      appUser=await ensureCloudProfile(authUser);
+      usingCloud=true;
+      DB.set("livrako_session",appUser.id);
+      renderNavigation();
+      updateCloudState();
+    }
+
+    async function initAuth(){
+      startHyperFrames();
+      initReveal();
+      initTilt();
+
+      const {data}=await supabaseClient.auth.getSession();
+
+      if(data.session?.user){
+        await loadCloudUser(data.session.user);
+      }else{
+        const localId=DB.get("livrako_session",null);
+        appUser=getUsers().find(user=>user.id===localId)||null;
+      }
+
+      supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+        if(session?.user){
+          await loadCloudUser(session.user);
+          if(location.hash==="#/auth-callback"||event==="SIGNED_IN")routeToDashboard();
+        }
+        if(event==="SIGNED_OUT"){
+          appUser=null;
+          renderNavigation();
+          updateCloudState();
+        }
+      });
+
+      renderNavigation();
+      updateCloudState();
+      router();
+    }
+
+    function updateCloudState(){
+      const element=document.getElementById("cloudState");
+      if(element){
+        element.textContent=usingCloud
+          ?"Google/email connecté · Supabase actif"
+          :"Mode prêt · connectez Supabase ou utilisez la démo locale";
+      }
+    }
+
+    function renderNavigation(){
+      const container=document.getElementById("navActions");
+      if(appUser){
+        const route=appUser.role==="admin"?"#/admin":appUser.role==="driver"?"#/driver":"#/business";
+        container.innerHTML=`
+          <a class="btn btn-white btn-small" href="${route}">Mon espace</a>
+          <button class="btn btn-dark btn-small" onclick="logout()">Sortir</button>
+        `;
+      }else{
+        container.innerHTML=`
+          <a class="btn btn-white btn-small" href="#/login">Connexion</a>
+          <a class="btn btn-primary btn-small" href="#/signup">Créer</a>
+        `;
+      }
+    }
+
+    async function signup(){
+      const role=val("signupRole");
+      const name=val("signupName");
+      const city=val("signupCity");
+      const phone=val("signupPhone");
+      const email=val("signupEmail").toLowerCase();
+      const password=val("signupPassword");
+
+      if(!name||!city||!email||password.length<8){
+        toast("Complète le nom, la ville, l’email et un mot de passe de 8 caractères.");
+        return;
+      }
+
+      const metadata={
+        role,
+        full_name:name,
+        city,
+        phone,
+        vehicle_type:val("signupVehicle"),
+        vehicle_plate:val("signupPlate"),
+        plan:DB.get("livrako_selected_plan","free"),
+        provider:"email"
+      };
+
+      DB.set("livrako_oauth_intent",metadata);
+
+      const {data,error}=await supabaseClient.auth.signUp({
+        email,
+        password,
+        options:{
+          data:metadata,
+          emailRedirectTo:location.origin+location.pathname+"#/auth-callback"
+        }
+      });
+
+      if(!error&&data.user){
+        if(data.session){
+          await loadCloudUser(data.user);
+          toast("Compte créé.");
+          routeToDashboard();
+        }else{
+          toast("Compte créé. Vérifie ton email si Supabase demande une confirmation.");
+          location.hash="#/login";
+        }
+        return;
+      }
+
+      const users=getUsers();
+      if(users.some(user=>user.email===email)){
+        toast("Email déjà utilisé.");
+        return;
+      }
+
+      const localUser={
+        id:id(),
+        role,
+        name,
+        city,
+        phone,
+        email,
+        password,
+        vehicle:val("signupVehicle"),
+        plate:val("signupPlate"),
+        plan:DB.get("livrako_selected_plan","free"),
+        verified:role!=="driver",
+        available:true,
+        provider:"local"
+      };
+
+      saveUsers([...users,localUser]);
+      appUser=localUser;
+      DB.set("livrako_session",localUser.id);
+      toast("Compte créé en mode local.");
+      renderNavigation();
+      routeToDashboard();
+    }
+
+    async function login(){
+      const email=val("loginEmail").toLowerCase();
+      const password=val("loginPassword");
+
+      if(!email||!password){
+        toast("Entre ton email et ton mot de passe.");
+        return;
+      }
+
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+      if(!error&&data.user){
+        await loadCloudUser(data.user);
+        toast("Connexion réussie.");
+        routeToDashboard();
+        return;
+      }
+
+      const user=getUsers().find(item=>item.email===email&&item.password===password);
+      if(!user){
+        toast("Identifiants incorrects ou compte non confirmé.");
+        return;
+      }
+
+      appUser=user;
+      DB.set("livrako_session",user.id);
+      renderNavigation();
+      routeToDashboard();
+    }
+
+    async function logout(){
+      await supabaseClient.auth.signOut();
+      DB.set("livrako_session",null);
+      appUser=null;
+      renderNavigation();
+      location.hash="#/";
+    }
+
+    async function getCloudOrders(){
+      const {data,error}=await supabaseClient
+        .from("delivery_orders")
+        .select("*,driver:drivers(id,user_id,profile:profiles(full_name,phone,city))")
+        .order("created_at",{ascending:false});
+
+      if(error)return null;
+      usingCloud=true;
+      updateCloudState();
+      return (data||[]).map(normalizeOrder);
+    }
+
+    async function getOrders(){
+      const cloud=await getCloudOrders();
+      return cloud || getOrdersLocal();
+    }
+
+    async function saveOrderLocal(order){
+      const orders=getOrdersLocal();
+      const index=orders.findIndex(item=>item.reference===order.reference);
+      if(index>=0)orders[index]=order;
+      else orders.push(order);
+      saveOrders(orders);
+    }
+
+    async function createOrder(){
+      if(!appUser)return;
+
+      const recipient=val("orderRecipient");
+      const phone=val("orderPhone");
+      const from=val("orderFrom");
+      const to=val("orderTo");
+      const distance=Number(val("orderDistance"))||1;
+      const weight=Number(val("orderWeight"))||1;
+      const type=val("orderType")||"standard";
+      const city=appUser.city||"Abidjan";
+
+      if(!recipient||!phone||!from||!to){
+        toast("Champs obligatoires manquants.");
+        return;
+      }
+
+      const payload={
+        p_recipient_name:recipient,
+        p_recipient_phone:phone,
+        p_pickup_address:from,
+        p_destination_address:to,
+        p_landmark:val("orderLandmark"),
+        p_package_description:val("orderDescription"),
+        p_package_weight:weight,
+        p_distance_km:distance,
+        p_delivery_type:type,
+        p_city:city
+      };
+
+      const rpc=await supabaseClient.rpc("create_delivery_order",payload);
+
+      if(!rpc.error&&rpc.data){
+        usingCloud=true;
+        updateCloudState();
+        toast("Mission créée sur Supabase.");
+        businessPanel="orders";
+        renderBusiness();
+        return;
+      }
+
+      const price=calculatePrice(distance,weight,type);
+      const now=new Date().toISOString();
+      const order={
+        id:id(),
+        reference:makeReference(),
+        businessId:appUser.id,
+        businessName:appUser.name,
+        driverId:null,
+        driverName:null,
+        recipient,
+        phone,
+        from,
+        to,
+        landmark:val("orderLandmark"),
+        description:val("orderDescription"),
+        distance,
+        weight,
+        type,
+        city,
+        price,
+        driverEarning:price*.8,
+        commission:price*.2,
+        otp:String(Math.floor(1000+Math.random()*9000)),
+        status:"searching",
+        createdAt:now,
+        updatedAt:now,
+        history:[
+          {status:"pending",at:now,by:appUser.name,note:"Commande créée"},
+          {status:"searching",at:now,by:appUser.name,note:"Recherche de livreur"}
+        ]
+      };
+
+      await saveOrderLocal(order);
+      toast("Mission créée en mode secours local.");
+      businessPanel="orders";
+      renderBusiness();
+    }
+
+    function kpi(value,label){
+      return `<div class="kpi hf-reveal in"><div class="kpi-value">${value}</div><div class="kpi-label">${label}</div></div>`;
+    }
+
+    function ordersTable(orders){
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Référence</th><th>Destinataire</th><th>Trajet</th><th>Statut</th><th>Tarif</th><th></th></tr></thead>
+            <tbody>
+              ${orders.map(order=>`
+                <tr>
+                  <td class="mono"><a href="#/track?code=${encodeURIComponent(order.reference)}" style="text-decoration:underline" title="Voir le suivi public">${escapeHTML(order.reference)}</a></td>
+                  <td><strong>${escapeHTML(order.recipient)}</strong><div class="small muted"><a href="tel:${escapeHTML(String(order.phone).replace(/\s/g,""))}">${escapeHTML(order.phone)}</a></div></td>
+                  <td>${escapeHTML(order.from)} → ${escapeHTML(order.to)}</td>
+                  <td><span class="status ${order.status==="delivered"?"done":ACTIVE.includes(order.status)?"active":""}">${statusLabel(order.status)}</span></td>
+                  <td class="mono">${money(order.price)}</td>
+                  <td><button class="btn btn-dark btn-small" onclick="showOrder('${order.reference}')">Détail</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setBusinessPanel(panel){
+      businessPanel=panel;
+      document.querySelectorAll("[data-business]").forEach(button=>button.classList.toggle("active",button.dataset.business===panel));
+      renderBusiness();
+    }
+
+    async function renderBusiness(){
+      if(!appUser)return;
+      const all=await getOrders();
+      const orders=appUser.provider==="supabase"&&usingCloud?all:all.filter(order=>order.businessId===appUser.id);
+
+      const active=orders.filter(order=>ACTIVE.includes(order.status));
+      const delivered=orders.filter(order=>order.status==="delivered");
+      const waiting=orders.filter(order=>order.status==="searching");
+      const finished=orders.filter(order=>["delivered","failed"].includes(order.status));
+      const success=finished.length?Math.round(delivered.length/finished.length*100):0;
+
+      document.getElementById("businessHello").textContent=`${appUser.name} · ${appUser.city||"Ville non renseignée"} · ${usingCloud?"Supabase":"Mode local"} · Formule ${(PLANS[appUser.plan]||PLANS.free).split(" · ")[0]}`;
+
+      let content="";
+
+      if(businessPanel==="dashboard"){
+        content=`
+          <div class="kpi-grid">
+            ${kpi(orders.length,"Commandes")}
+            ${kpi(active.length,"En cours")}
+            ${kpi(waiting.length,"Sans livreur")}
+            ${kpi(success+" %","Réussite")}
+          </div>
+
+          <div class="grid grid-2" style="margin-top:20px">
+            <div class="card" data-hf-tilt>
+              <div class="eyebrow">Dépenses livrées</div>
+              <div class="kpi-value">${money(delivered.reduce((sum,order)=>sum+order.price,0))}</div>
+              <p class="small muted" style="margin-top:12px">Calculé sur les livraisons terminées.</p>
+              <div class="quick-actions">
+                <button class="btn btn-primary btn-small" onclick="setBusinessPanel('new')">Nouvelle livraison</button>
+                <button class="btn btn-white btn-small" onclick="setBusinessPanel('ai')">Cockpit IA</button>
+                <a class="btn btn-white btn-small" href="#/#pricing">Changer de formule</a>
+              </div>
+            </div>
+            <div class="card" data-hf-tilt>
+              <h3>Dernières livraisons</h3>
+              ${orders.length?ordersTable(orders.slice(0,4)):`<div class="empty" style="margin-top:15px">Aucune livraison.</div>`}
+              ${orders.length>4?`<button class="btn btn-white btn-small" style="margin-top:14px" onclick="setBusinessPanel('orders')">Voir tout</button>`:""}
+            </div>
+          </div>
+        `;
+      }
+
+      if(businessPanel==="orders"){
+        content=orders.length
+          ?`<div class="card"><h3 style="margin-bottom:18px">Toutes les livraisons</h3>${ordersTable(orders)}</div>`
+          :`<div class="empty"><h3>Aucune livraison</h3><button class="btn btn-primary" style="margin-top:16px" onclick="setBusinessPanel('new')">Créer une livraison</button></div>`;
+      }
+
+      if(businessPanel==="new"){
+        content=`
+          <div class="card" data-hf-tilt>
+            <h3>Nouvelle livraison</h3>
+            <p class="small muted" style="margin:7px 0 20px">Le tarif est calculé automatiquement.</p>
+
+            <div class="grid grid-2">
+              <div class="field"><label>Destinataire</label><input id="orderRecipient" placeholder="Awa Koné"></div>
+              <div class="field"><label>Téléphone</label><input id="orderPhone" placeholder="+225 07 00 00 00 00"></div>
+              <div class="field"><label>Collecte</label><input id="orderFrom" placeholder="Marché de Cocody"></div>
+              <div class="field"><label>Destination</label><input id="orderTo" placeholder="Yopougon, Rue 12"></div>
+            </div>
+
+            <div class="field"><label>Point de repère</label><input id="orderLandmark" placeholder="À côté de la pharmacie"></div>
+            <div class="field"><label>Description du colis</label><textarea id="orderDescription" rows="3" placeholder="Carton, fragile, appeler avant l’arrivée"></textarea></div>
+
+            <div class="grid grid-3">
+              <div class="field"><label>Distance estimée</label><input id="orderDistance" type="number" value="5" min="1" oninput="updateQuote()"></div>
+              <div class="field"><label>Poids kg</label><input id="orderWeight" type="number" value="2" min=".5" step=".5" oninput="updateQuote()"></div>
+              <div class="field">
+                <label>Type</label>
+                <select id="orderType" onchange="updateQuote()">
+                  <option value="standard">Standard</option>
+                  <option value="express">Express</option>
+                  <option value="scheduled">Programmée</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card warm" style="display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:19px">
+              <div><span class="small muted">Tarif estimé</span><div class="kpi-value" id="orderQuote"></div></div>
+              <button class="btn btn-primary" onclick="createOrder()">Publier la mission</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if(businessPanel==="ai")content=renderAICockpit(orders);
+
+      document.getElementById("businessContent").innerHTML=content;
+      if(businessPanel==="new")updateQuote();
+      initTilt();
+    }
+
+    function updateQuote(){
+      const element=document.getElementById("orderQuote");
+      if(element)element.textContent=money(calculatePrice(val("orderDistance"),val("orderWeight"),val("orderType")));
+    }
+
+    function renderAICockpit(orders){
+      const active=orders.filter(order=>ACTIVE.includes(order.status));
+      const waiting=orders.filter(order=>order.status==="searching");
+      const express=orders.filter(order=>order.type==="express");
+      const averageDistance=orders.length?orders.reduce((sum,order)=>sum+Number(order.distance||0),0)/orders.length:0;
+      const averagePrice=orders.length?orders.reduce((sum,order)=>sum+Number(order.price||0),0)/orders.length:0;
+      const economy=Math.round(express.reduce((sum,order)=>sum+order.price*.18,0)/50)*50;
+
+      return `
+        <div class="card" data-hf-tilt>
+          <span class="tag yellow">LIVRAKO AI Cockpit</span>
+          <h3 style="margin:17px 0 5px">Diagnostic opérationnel</h3>
+          <p class="small muted">Analyse simple, lisible et utile.</p>
+
+          <div class="engine-grid" style="margin-top:18px">
+            <div class="engine-mini"><strong>Actives</strong><div class="engine-score">${active.length}</div><div class="small muted">livraisons en cours</div></div>
+            <div class="engine-mini"><strong>Sans livreur</strong><div class="engine-score">${waiting.length}</div><div class="small muted">à traiter</div></div>
+            <div class="engine-mini"><strong>Économie</strong><div class="engine-score">${money(economy)}</div><div class="small muted">estimation Express</div></div>
+            <div class="engine-mini"><strong>Distance moyenne</strong><div class="engine-mini"><strong>Distance moyenne</strong><div class="engine-score">${averageDistance.toFixed(1)} km</div><div class="small muted">par commande</div></div>
+            <div class="engine-mini"><strong>Prix moyen</strong><div class="engine-score">${money(averagePrice)}</div><div class="small muted">par livraison</div></div>
+            <div class="engine-mini"><strong>Volume prévu</strong><div class="engine-score">${Math.round(orders.length*1.12)}</div><div class="small muted">estimation</div></div>
+          </div>
+
+          <div class="ai-command">
+            <input id="aiQuestion" placeholder="Exemple : quelles commandes sont urgentes ?" onkeydown="if(event.key==='Enter')askAI()">
+            <button class="btn btn-dark" onclick="askAI()">Analyser</button>
+          </div>
+
+          <div class="card warm ai-answer" id="aiAnswer">
+            <strong>Recommandation</strong>
+            <ul style="margin:10px 0 0 20px">
+              <li>Traiter d’abord les missions sans livreur.</li>
+              <li>Regrouper les destinations proches.</li>
+              <li>Réduire les livraisons Express non urgentes.</li>
+            </ul>
+          </div>
+
+          <div class="quick-actions">
+            <button class="btn btn-primary btn-small" onclick="setBusinessPanel('new')">Créer une livraison</button>
+            <button class="btn btn-white btn-small" onclick="setBusinessPanel('orders')">Voir les commandes</button>
+            <a class="btn btn-white btn-small" href="#/help">Comprendre LIVRAKO AI</a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function askAI(){
+      const question=val("aiQuestion").toLowerCase();
+      const orders=await getOrders();
+      const waiting=orders.filter(order=>order.status==="searching");
+      const active=orders.filter(order=>ACTIVE.includes(order.status));
+      const delivered=orders.filter(order=>order.status==="delivered");
+      const failed=orders.filter(order=>order.status==="failed");
+      const express=orders.filter(order=>order.type==="express");
+      const total=orders.reduce((sum,order)=>sum+Number(order.price||0),0);
+      const box=document.getElementById("aiAnswer");
+
+      let answer=`
+        <strong>Diagnostic LIVRAKO AI</strong>
+        <ul style="margin:10px 0 0 20px">
+          <li>${waiting.length} mission(s) cherchent encore un livreur.</li>
+          <li>${active.length} mission(s) sont actuellement actives.</li>
+          <li>Priorité : affecter les missions en attente avant d’augmenter le volume.</li>
+        </ul>
+      `;
+
+      if(question.includes("retard")||question.includes("urgent")){
+        const urgent=orders.filter(order=>{
+          const age=Date.now()-new Date(order.updatedAt||order.createdAt).getTime();
+          return !["delivered","cancelled"].includes(order.status)&&age>2*60*60*1000;
+        });
+        answer=`
+          <strong>Commandes à surveiller</strong>
+          <p class="small muted" style="margin-top:8px">${urgent.length} livraison(s) sans mise à jour depuis plus de deux heures.</p>
+          ${urgent.length?`<div class="quick-actions">${urgent.slice(0,5).map(order=>`<button class="btn btn-white btn-small" onclick="showOrder('${order.reference}')">${escapeHTML(order.reference)}</button>`).join("")}</div>`:""}
+        `;
+      }
+
+      if(question.includes("dépense")||question.includes("coût")||question.includes("prix")){
+        answer=`
+          <strong>Analyse des coûts</strong>
+          <ul style="margin:10px 0 0 20px">
+            <li>Dépenses totales enregistrées : ${money(total)}.</li>
+            <li>${express.length} livraison(s) Express.</li>
+            <li>Économie estimée en convertissant les Express non urgentes : ${money(express.reduce((sum,order)=>sum+order.price*.18,0))}.</li>
+          </ul>
+        `;
+      }
+
+      if(question.includes("performance")||question.includes("réussite")){
+        const completed=delivered.length+failed.length;
+        const rate=completed?Math.round(delivered.length/completed*100):0;
+        answer=`
+          <strong>Performance logistique</strong>
+          <ul style="margin:10px 0 0 20px">
+            <li>${delivered.length} livraison(s) terminée(s).</li>
+            <li>${failed.length} échec(s) enregistré(s).</li>
+            <li>Taux de réussite actuel : ${rate} %.</li>
+          </ul>
+        `;
+      }
+
+      box.innerHTML=answer;
+      box.animate(
+        [{opacity:.35,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],
+        {duration:420,easing:"cubic-bezier(.22,1,.36,1)"}
+      );
+    }
+
+    async function renderDriver(){
+      if(!appUser)return;
+
+      const all=await getOrders();
+      const available=all.filter(order=>order.status==="searching");
+      const mine=all.filter(order=>
+        order.driverId===appUser.id||
+        order.driverName===appUser.name
+      );
+      const active=mine.filter(order=>ACTIVE.includes(order.status));
+      const delivered=mine.filter(order=>order.status==="delivered");
+      const income=delivered.reduce((sum,order)=>sum+(order.driverEarning||order.price*.8),0);
+
+      document.getElementById("driverHello").textContent=
+        `${appUser.name} · ${appUser.city||"Ville non renseignée"} · ${appUser.verified?"Compte validé":"Validation en attente"}`;
+
+      document.getElementById("availabilityButton").textContent=
+        appUser.available===false?"Indisponible":"Disponible";
+
+      document.getElementById("driverContent").innerHTML=`
+        ${!appUser.verified?`
+          <div class="card yellow" style="margin-bottom:20px">
+            <strong>Compte livreur en attente de validation.</strong>
+            <p class="small" style="margin-top:6px">Vous pourrez accepter les missions après vérification administrative.</p>
+            <a class="card-cta" href="#/help">Consulter l’aide →</a>
+          </div>
+        `:""}
+
+        <div class="kpi-grid">
+          ${kpi(active.length,"Missions actives")}
+          ${kpi(delivered.length,"Terminées")}
+          ${kpi(money(income),"Revenus")}
+          ${kpi(available.length,"Disponibles")}
+        </div>
+
+        ${active.length?`
+          <h3 style="margin:34px 0 15px">Missions en cours</h3>
+          <div class="grid grid-2">${active.map(order=>missionCard(order,false)).join("")}</div>
+        `:""}
+
+        <h3 style="margin:34px 0 15px">Missions disponibles</h3>
+        <div class="grid grid-2">
+          ${available.length
+            ?available.map(order=>missionCard(order,true)).join("")
+            :`<div class="empty" style="grid-column:1/-1">
+                <h3>Aucune mission disponible</h3>
+                <p class="muted" style="margin-top:8px">Les nouvelles missions apparaîtront ici automatiquement.</p>
+              </div>`
+          }
+        </div>
+
+        ${delivered.length?`
+          <h3 style="margin:34px 0 15px">Historique récent</h3>
+          <div class="card">${ordersTable(delivered.slice(0,5))}</div>
+        `:""}
+      `;
+
+      initTilt();
+    }
+
+    function missionCard(order,isAvailable){
+      const next=FLOW[FLOW.indexOf(order.status)+1];
+
+      return `
+        <article class="card" data-hf-tilt>
+          <div class="route-top">
+            <a class="mono" href="#/track?code=${encodeURIComponent(order.reference)}" style="text-decoration:underline" title="Ouvrir le suivi">${escapeHTML(order.reference)}</a>
+            <span class="status ${isAvailable?"done":"active"}">${isAvailable?"Disponible":statusLabel(order.status)}</span>
+          </div>
+
+          <h4 style="margin:14px 0 6px">${escapeHTML(order.from)} → ${escapeHTML(order.to)}</h4>
+          <p class="small muted">${order.distance} km · ${order.weight} kg · ${escapeHTML(order.type)}</p>
+          <p class="small muted" style="margin-top:6px">Destinataire : ${escapeHTML(order.recipient||"Non renseigné")}</p>
+
+          <div class="quick-actions">
+            ${order.phone?`<a class="btn btn-white btn-small" href="tel:${escapeHTML(String(order.phone).replace(/\s/g,""))}">Appeler</a>`:""}
+            <a class="btn btn-white btn-small" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.to||"")}" target="_blank" rel="noopener noreferrer">Navigation</a>
+            <button class="btn btn-white btn-small" onclick="showOrder('${order.reference}')">Détails</button>
+          </div>
+
+          <div class="mission-footer">
+            <div>
+              <span class="small muted">Gain estimé</span>
+              <div class="kpi-value">${money(order.driverEarning||order.price*.8)}</div>
+            </div>
+
+            ${isAvailable
+              ?`<button class="btn btn-primary btn-small" ${!appUser?.verified?"disabled":""} onclick="acceptMission('${order.id||order.reference}','${order.reference}')">Accepter</button>`
+              :order.status==="arrived"
+                ?`<div style="display:flex;gap:7px">
+                    <input id="otp-${order.reference}" maxlength="4" inputmode="numeric" placeholder="OTP" style="width:90px">
+                    <button class="btn btn-primary btn-small" onclick="confirmDelivery('${order.id||order.reference}','${order.reference}')">Valider</button>
+                  </div>`
+                :next
+                  ?`<button class="btn btn-dark btn-small" onclick="advanceMission('${order.id||order.reference}','${order.reference}')">${statusLabel(next)}</button>`
+                  :`<a class="btn btn-white btn-small" href="#/track?code=${encodeURIComponent(order.reference)}">Voir le suivi</a>`
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    async function toggleAvailability(){
+      appUser.available=appUser.available===false;
+
+      if(appUser.provider==="supabase"){
+        const {error}=await supabaseClient
+          .from("drivers")
+          .update({available:appUser.available})
+          .eq("user_id",appUser.id);
+
+        if(error)toast("Disponibilité enregistrée localement.");
+        else toast(appUser.available?"Vous êtes disponible.":"Vous êtes indisponible.");
+      }
+
+      const users=getUsers().map(user=>user.id===appUser.id?appUser:user);
+      saveUsers(users);
+      renderDriver();
+    }
+
+    async function acceptMission(orderId,reference){
+      if(!appUser?.verified){
+        toast("Votre profil livreur doit d’abord être validé.");
+        return;
+      }
+
+      const rpc=await supabaseClient.rpc("accept_delivery_order",{p_order_id:orderId});
+
+      if(!rpc.error){
+        toast("Mission acceptée.");
+        renderDriver();
+        return;
+      }
+
+      const orders=getOrdersLocal();
+      const order=orders.find(item=>item.reference===reference);
+
+      if(!order||order.status!=="searching"){
+        toast("Cette mission n’est plus disponible.");
+        return;
+      }
+
+      order.driverId=appUser.id;
+      order.driverName=appUser.name;
+      order.status="assigned";
+      order.updatedAt=new Date().toISOString();
+      order.history.push({
+        status:"assigned",
+        at:order.updatedAt,
+        by:appUser.name,
+        note:"Mission acceptée"
+      });
+
+      saveOrders(orders);
+      toast("Mission acceptée.");
+      renderDriver();
+    }
+
+    async function updateCloudStatus(orderId,status,note){
+      const rpc=await supabaseClient.rpc("update_delivery_status",{
+        p_order_id:orderId,
+        p_status:status,
+        p_note:note||null
+      });
+
+      return !rpc.error;
+    }
+
+    async function advanceMission(orderId,reference){
+      const all=await getOrders();
+      const order=all.find(item=>item.reference===reference);
+      if(!order)return;
+
+      const next=FLOW[FLOW.indexOf(order.status)+1];
+      if(!next)return;
+
+      if(next==="delivered"){
+        toast("Saisis le code OTP du destinataire.");
+        return;
+      }
+
+      const cloudOk=await updateCloudStatus(
+        orderId,
+        next,
+        "Statut mis à jour par le livreur"
+      );
+
+      if(cloudOk){
+        toast(`Statut : ${statusLabel(next)}.`);
+        renderDriver();
+        return;
+      }
+
+      const local=getOrdersLocal();
+      const localOrder=local.find(item=>item.reference===reference);
+
+      if(localOrder){
+        localOrder.status=next;
+        localOrder.updatedAt=new Date().toISOString();
+        localOrder.history.push({
+          status:next,
+          at:localOrder.updatedAt,
+          by:appUser.name,
+          note:"Statut mis à jour"
+        });
+        saveOrders(local);
+      }
+
+      toast(`Statut : ${statusLabel(next)}.`);
+      renderDriver();
+    }
+
+    async function confirmDelivery(orderId,reference){
+      const all=await getOrders();
+      const order=all.find(item=>item.reference===reference);
+      if(!order)return;
+
+      const otp=val(`otp-${reference}`);
+
+      if(!otp){
+        toast("Saisis le code OTP.");
+        return;
+      }
+
+      if(order.otp&&otp!==String(order.otp)){
+        toast("Code OTP incorrect.");
+        return;
+      }
+
+      const cloudOk=await updateCloudStatus(
+        orderId,
+        "delivered",
+        "Livraison confirmée par code OTP"
+      );
+
+      if(cloudOk){
+        toast("Livraison confirmée.");
+        renderDriver();
+        return;
+      }
+
+      const local=getOrdersLocal();
+      const localOrder=local.find(item=>item.reference===reference);
+
+      if(localOrder){
+        localOrder.status="delivered";
+        localOrder.updatedAt=new Date().toISOString();
+        localOrder.history.push({
+          status:"delivered",
+          at:localOrder.updatedAt,
+          by:appUser.name,
+          note:"Code OTP vérifié"
+        });
+        saveOrders(local);
+      }
+
+      toast("Livraison confirmée.");
+      renderDriver();
+    }
+
+    async function showOrder(reference){
+      const orders=await getOrders();
+      const order=orders.find(item=>item.reference===reference);
+      if(!order)return;
+
+      const history=order.history?.length
+        ?order.history
+        :[{
+            status:order.status,
+            at:order.updatedAt||order.createdAt,
+            by:order.driverName||order.businessName,
+            note:"Dernier statut"
+          }];
+
+      openModal(`
+        <div class="route-top">
+          <h3 class="mono" style="font-size:20px">${escapeHTML(order.reference)}</h3>
+          <span class="status ${order.status==="delivered"?"done":"active"}">${statusLabel(order.status)}</span>
+        </div>
+
+        <p style="margin-top:17px"><strong>${escapeHTML(order.recipient)}</strong> · <a href="tel:${escapeHTML(String(order.phone||"").replace(/\s/g,""))}" style="text-decoration:underline">${escapeHTML(order.phone)}</a></p>
+        <p class="small muted">${escapeHTML(order.from)} → ${escapeHTML(order.to)}</p>
+        ${order.landmark?`<p class="small muted" style="margin-top:6px">Repère : ${escapeHTML(order.landmark)}</p>`:""}
+        ${order.description?`<p class="small muted" style="margin-top:6px">Colis : ${escapeHTML(order.description)}</p>`:""}
+
+        <div class="quick-actions">
+          <a class="btn btn-white btn-small" href="#/track?code=${encodeURIComponent(order.reference)}" onclick="closeModal()">Suivi public</a>
+          <a class="btn btn-white btn-small" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.to||"")}" target="_blank" rel="noopener noreferrer">Ouvrir la destination</a>
+          <button class="btn btn-dark btn-small" onclick="closeModal()">Fermer</button>
+        </div>
+
+        <div style="margin-top:18px">
+          ${history.map(event=>`
+            <div class="timeline-row">
+              <span class="timeline-dot"></span>
+              <div>
+                <strong class="small">${statusLabel(event.status)}</strong>
+                <div class="small muted">${formatDate(event.at||event.created_at)} · ${escapeHTML(event.by||event.actor_name||"LIVRAKO")}</div>
+                ${event.note?`<div class="small muted">${escapeHTML(event.note)}</div>`:""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        ${order.otp&&appUser?`
+          <div class="card yellow" style="margin-top:17px;padding:17px">
+            <span class="small">Code OTP confidentiel</span>
+            <div class="kpi-value">${escapeHTML(order.otp)}</div>
+          </div>
+        `:""}
+      `);
+    }
+
+    async function trackOrder(){
+      const reference=val("trackCode").toUpperCase();
+      const result=document.getElementById("trackResult");
+
+      if(!reference){
+        toast("Entre un code de suivi.");
+        return;
+      }
+
+      result.innerHTML=`
+        <div class="card" style="max-width:780px">
+          <p class="mono">Recherche de ${escapeHTML(reference)}...</p>
+        </div>
+      `;
+
+      const {data,error}=await supabaseClient.rpc("public_track",{p_ref:reference});
+
+      if(!error&&data&&data.length){
+        const order=data[0];
+        const history=order.history||[];
+
+        result.innerHTML=`
+          <div class="card" style="max-width:780px" data-hf-tilt>
+            <div class="route-top">
+              <div>
+                <span class="small muted">Référence</span>
+                <h3 class="mono" style="font-size:20px">${escapeHTML(order.reference)}</h3>
+              </div>
+              <span class="status ${order.status==="delivered"?"done":"active"}">${statusLabel(order.status)}</span>
+            </div>
+
+            <p class="small muted" style="margin-top:12px">Destination : ${escapeHTML(order.destination||"Non affichée")}</p>
+
+            <div class="route-line"><span style="width:${trackingProgress(order.status)}%"></span></div>
+
+            <div style="margin-top:22px">
+              ${history.length?history.map(event=>`
+                <div class="timeline-row">
+                  <span class="timeline-dot"></span>
+                  <div>
+                    <strong>${statusLabel(event.status)}</strong>
+                    <div class="small muted">${formatDate(event.created_at)}</div>
+                    ${event.note?`<div class="small muted">${escapeHTML(event.note)}</div>`:""}
+                  </div>
+                </div>
+              `).join(""):`<p class="small muted">Aucun événement public supplémentaire.</p>`}
+            </div>
+
+            <p class="small muted" style="margin-top:17px">Dernière actualisation : ${formatDate(order.updated_at)}</p>
+
+            <div class="quick-actions">
+              <a class="btn btn-white btn-small" href="mailto:contact@livrako.com?subject=Suivi%20${encodeURIComponent(order.reference)}">Contacter le support</a>
+              <a class="btn btn-white btn-small" href="#/help">Centre d’aide</a>
+            </div>
+          </div>
+        `;
+
+        initTilt();
+        return;
+      }
+
+      const order=getOrdersLocal().find(item=>item.reference===reference);
+
+      if(!order){
+        result.innerHTML=`
+          <div class="empty">
+            <h3>Référence introuvable</h3>
+            <p class="muted" style="margin-top:8px">Vérifiez le code transmis ou contactez le support.</p>
+            <div class="quick-actions" style="justify-content:center">
+              <a class="btn btn-white btn-small" href="#/help">Centre d’aide</a>
+              <a class="btn btn-dark btn-small" href="mailto:contact@livrako.com?subject=Colis%20introuvable">Contacter LIVRAKO</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      result.innerHTML=`
+        <div class="card" style="max-width:780px" data-hf-tilt>
+          <div class="route-top">
+            <div>
+              <span class="small muted">Référence</span>
+              <h3 class="mono" style="font-size:20px">${escapeHTML(order.reference)}</h3>
+            </div>
+            <span class="status ${order.status==="delivered"?"done":"active"}">${statusLabel(order.status)}</span>
+          </div>
+
+          <p class="small muted" style="margin-top:12px">${escapeHTML(order.from)} → ${escapeHTML(order.to)}</p>
+
+          <div class="route-line"><span style="width:${trackingProgress(order.status)}%"></span></div>
+
+          <div style="margin-top:22px">
+            ${(order.history||[]).map(event=>`
+              <div class="timeline-row">
+                <span class="timeline-dot"></span>
+                <div>
+                  <strong>${statusLabel(event.status)}</strong>
+                  <div class="small muted">${formatDate(event.at)}</div>
+                  ${event.note?`<div class="small muted">${escapeHTML(event.note)}</div>`:""}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="quick-actions">
+            <a class="btn btn-white btn-small" href="mailto:contact@livrako.com?subject=Suivi%20${encodeURIComponent(order.reference)}">Contacter le support</a>
+            <a class="btn btn-white btn-small" href="#/help">Centre d’aide</a>
+          </div>
+        </div>
+      `;
+
+      initTilt();
+    }
+
+    function trackingProgress(status){
+      const values={
+        pending:8,
+        searching:18,
+        assigned:32,
+        pickup:45,
+        picked:58,
+        transit:72,
+        arrived:88,
+        delivered:100,
+        failed:72,
+        cancelled:10
+      };
+      return values[status]||8;
+    }
+
+    function setAdminPanel(panel){
+      adminPanel=panel;
+      document.querySelectorAll("[data-admin]").forEach(button=>
+        button.classList.toggle("active",button.dataset.admin===panel)
+      );
+      renderAdmin();
+    }
+
+    async function renderAdmin(){
+      const users=getUsers();
+      const orders=await getOrders();
+      const delivered=orders.filter(order=>order.status==="delivered");
+
+      let content="";
+
+      if(adminPanel==="overview"){
+        content=`
+          <div class="kpi-grid">
+            ${kpi(users.length+(appUser?.provider==="supabase"?1:0),"Utilisateurs")}
+            ${kpi(orders.length,"Commandes")}
+            ${kpi(orders.filter(order=>ACTIVE.includes(order.status)).length,"En cours")}
+            ${kpi(money(delivered.reduce((sum,order)=>sum+(order.commission||order.price*.2),0)),"Commissions")}
+          </div>
+
+          <div class="grid grid-2" style="margin-top:20px">
+            <div class="card" data-hf-tilt>
+              <h3>Supabase</h3>
+              <p class="muted" style="margin-top:12px">${usingCloud
+                ?"Google, email et base de données Supabase sont connectés."
+                :"Le mode local reste actif pour ne pas bloquer l’application."
+              }</p>
+              <button class="btn btn-white btn-small" style="margin-top:15px" onclick="setAdminPanel('setup')">Voir la configuration</button>
+            </div>
+
+            <div class="card yellow" data-hf-tilt>
+              <h3>Actions rapides</h3>
+              <div class="quick-actions">
+                <button class="btn btn-dark btn-small" onclick="loadDemo()">Charger la démo</button>
+                <button class="btn btn-white btn-small" onclick="exportOrders()">Exporter CSV</button>
+                <a class="btn btn-white btn-small" href="#/track">Ouvrir le suivi</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <h3 style="margin-bottom:18px">Dernières commandes</h3>
+            ${orders.length?ordersTable(orders.slice(0,6)):`<div class="empty">Aucune commande.</div>`}
+          </div>
+        `;
+      }
+
+      if(adminPanel==="users"){
+        const uniqueUsers=[...users];
+
+        if(appUser&&!uniqueUsers.some(user=>user.id===appUser.id)){
+          uniqueUsers.push(appUser);
+        }
+
+        content=`
+          <div class="card">
+            <h3 style="margin-bottom:16px">Utilisateurs</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Ville</th><th>Statut</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  ${uniqueUsers.map(user=>`
+                    <tr>
+                      <td><strong>${escapeHTML(user.name)}</strong></td>
+                      <td><a href="mailto:${escapeHTML(user.email)}" style="text-decoration:underline">${escapeHTML(user.email)}</a></td>
+                      <td>${escapeHTML(user.role)}</td>
+                      <td>${escapeHTML(user.city||"—")}</td>
+                      <td><span class="status ${user.verified?"done":""}">${user.verified?"Actif":"À valider"}</span></td>
+                      <td>
+                        ${user.role==="driver"&&!user.verified
+                          ?`<button class="btn btn-primary btn-small" onclick="verifyLocalDriver('${user.id}')">Valider</button>`
+                          :`<a class="btn btn-white btn-small" href="mailto:${escapeHTML(user.email)}">Contacter</a>`
+                        }
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if(adminPanel==="setup"){
+        content=`
+          <div class="card" data-hf-tilt>
+            <span class="tag yellow">Configuration automatique</span>
+            <h3 style="margin:16px 0 8px">Projet connecté</h3>
+
+            <p class="muted">URL Supabase active :</p>
+            <p class="mono small" style="overflow-wrap:anywhere;margin-top:5px">${SUPABASE_URL}</p>
+
+            <div class="card warm" style="margin-top:18px">
+              <strong>État actuel</strong>
+              <p class="small muted" style="margin-top:8px">${usingCloud
+                ?"Connexion Supabase validée. Les comptes Google et email peuvent utiliser la même session."
+                :"Secours local actif. L’application reste utilisable même si une table Supabase manque."
+              }</p>
+            </div>
+
+            <div class="grid grid-2" style="margin-top:18px">
+              <a class="card link" href="#/signup">
+                <strong>Tester l’inscription</strong>
+                <p class="small muted" style="margin-top:7px">Créer un compte email ou Google.</p>
+                <span class="card-cta">Ouvrir →</span>
+              </a>
+
+              <a class="card link" href="#/login">
+                <strong>Tester la connexion</strong>
+                <p class="small muted" style="margin-top:7px">Se connecter avec un compte existant.</p>
+                <span class="card-cta">Ouvrir →</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("adminContent").innerHTML=content;
+      initTilt();
+    }
+
+    function verifyLocalDriver(userId){
+      const users=getUsers().map(user=>
+        user.id===userId?{...user,verified:true}:user
+      );
+      saveUsers(users);
+
+      if(appUser?.id===userId){
+        appUser={...appUser,verified:true};
+      }
+
+      toast("Compte livreur validé.");
+      renderAdmin();
+    }
+
+    function exportOrders(){
+      const orders=getOrdersLocal();
+
+      if(!orders.length){
+        toast("Aucune commande locale à exporter.");
+        return;
+      }
+
+      const columns=[
+        "reference",
+        "businessName",
+        "driverName",
+        "recipient",
+        "phone",
+        "from",
+        "to",
+        "distance",
+        "weight",
+        "type",
+        "price",
+        "status",
+        "createdAt"
+      ];
+
+      const csv=[
+        columns.join(";"),
+        ...orders.map(order=>
+          columns.map(column=>
+            `"${String(order[column]??"").replace(/"/g,'""')}"`
+          ).join(";")
+        )
+      ].join("\n");
+
+      const url=URL.createObjectURL(
+        new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})
+      );
+
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="livrako-livraisons.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      toast("Export CSV téléchargé.");
+    }
+
+    function loadDemo(){
+      const password="livrako2026";
+
+      const users=[
+        {
+          id:"demo-admin",
+          role:"admin",
+          name:"Admin LIVRAKO",
+          city:"Abidjan",
+          email:"admin@livrako.demo",
+          password,
+          plan:"business",
+          verified:true,
+          available:true,
+          provider:"local"
+        },
+        {
+          id:"demo-business",
+          role:"business",
+          name:"Boutique Awa",
+          city:"Abidjan",
+          email:"awa@livrako.demo",
+          password,
+          plan:"pro",
+          verified:true,
+          available:true,
+          provider:"local"
+        },
+        {
+          id:"demo-driver",
+          role:"driver",
+          name:"Koné Ibrahim",
+          city:"Abidjan",
+          email:"kone@livrako.demo",
+          password,
+          plan:"free",
+          verified:true,
+          available:true,
+          provider:"local"
+        }
+      ];
+
+      const now=new Date().toISOString();
+      const earlier=new Date(Date.now()-55*60*1000).toISOString();
+      const price1=calculatePrice(8,2,"standard");
+      const price2=calculatePrice(6,1,"express");
+
+      const orders=[
+        {
+          id:"demo-order-1",
+          reference:`LVK-${new Date().getFullYear()}-000148`,
+          businessId:"demo-business",
+          businessName:"Boutique Awa",
+          driverId:"demo-driver",
+          driverName:"Koné Ibrahim",
+          recipient:"Aminata Touré",
+          phone:"+225 07 11 22 33 44",
+          from:"Marché de Cocody",
+          to:"Yopougon, Rue 12",
+          landmark:"Après le grand carrefour",
+          description:"Carton de vêtements",
+          distance:8,
+          weight:2,
+          type:"standard",
+          city:"Abidjan",
+          price:price1,
+          driverEarning:price1*.8,
+          commission:price1*.2,
+          otp:"4321",
+          status:"transit",
+          createdAt:earlier,
+          updatedAt:now,
+          history:[
+            {status:"pending",at:earlier,by:"Boutique Awa",note:"Commande créée"},
+            {status:"searching",at:earlier,by:"Boutique Awa",note:"Recherche de livreur"},
+            {status:"assigned",at:earlier,by:"Koné Ibrahim",note:"Mission acceptée"},
+            {status:"pickup",at:earlier,by:"Koné Ibrahim",note:"Arrivée au point de collecte"},
+            {status:"picked",at:earlier,by:"Koné Ibrahim",note:"Colis récupéré"},
+            {status:"transit",at:now,by:"Koné Ibrahim",note:"En route vers le destinataire"}
+          ]
+        },
+        {
+          id:"demo-order-2",
+          reference:`LVK-${new Date().getFullYear()}-000149`,
+          businessId:"demo-business",
+          businessName:"Boutique Awa",
+          driverId:null,
+          driverName:null,
+          recipient:"Jean-Marc Kouadio",
+          phone:"+225 05 22 33 44 55",
+          from:"Cocody Riviera",
+          to:"Marcory Zone 4",
+          landmark:"Immeuble en face de la banque",
+          description:"Petit colis électronique",
+          distance:6,
+          weight:1,
+          type:"express",
+          city:"Abidjan",
+          price:price2,
+          driverEarning:price2*.8,
+          commission:price2*.2,
+          otp:"6789",
+          status:"searching",
+          createdAt:now,
+          updatedAt:now,
+          history:[
+            {status:"pending",at:now,by:"Boutique Awa",note:"Commande créée"},
+            {status:"searching",at:now,by:"Boutique Awa",note:"Recherche de livreur"}
+          ]
+        }
+      ];
+
+      saveUsers(users);
+      saveOrders(orders);
+      DB.set("livrako_counter",149);
+
+      const loginEmail=document.getElementById("loginEmail");
+      const loginPassword=document.getElementById("loginPassword");
+
+      if(loginEmail)loginEmail.value="awa@livrako.demo";
+      if(loginPassword)loginPassword.value=password;
+
+      toast("Démo chargée. Connexion préremplie.");
+    }
+
+    function routeToDashboard(){
+      if(!appUser)return;
+
+      const intended=DB.get("livrako_return_to",null);
+
+      if(intended){
+        DB.remove("livrako_return_to");
+        location.hash="#"+intended;
+        return;
+      }
+
+      location.hash=
+        appUser.role==="admin"
+          ?"../admin".replace("..","")
+          :appUser.role==="driver"
+            ?"../driver".replace("..","")
+            :"../business".replace("..","");
+    }
+
+    function runPageTransition(){
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+      const cover=document.getElementById("hfTransition");
+
+      cover.animate(
+        [
+          {transform:"scaleY(0)",transformOrigin:"bottom"},
+          {transform:"scaleY(1)",transformOrigin:"bottom",offset:.42},
+          {transform:"scaleY(1)",transformOrigin:"top",offset:.58},
+          {transform:"scaleY(0)",transformOrigin:"top"}
+        ],
+        {
+          duration:740,
+          easing:"cubic-bezier(.22,1,.36,1)"
+        }
+      );
+    }
+
+    function parseRoute(){
+      const raw=(location.hash||"#/").slice(1);
+      const anchorIndex=raw.indexOf("#");
+      const routePart=anchorIndex>=0?raw.slice(0,anchorIndex):raw;
+      const anchor=anchorIndex>=0?raw.slice(anchorIndex+1):null;
+      const queryIndex=routePart.indexOf("?");
+      const path=queryIndex>=0?routePart.slice(0,queryIndex):routePart;
+      const query=queryIndex>=0?routePart.slice(queryIndex+1):"";
+
+      return {
+        raw,
+        path:path||"/",
+        anchor,
+        params:new URLSearchParams(query)
+      };
+    }
+
+    function router(){
+      const {raw,path,anchor,params}=parseRoute();
+
+      runPageTransition();
+      window.scrollTo({top:0,behavior:"auto"});
+
+      document.querySelectorAll(".view").forEach(view=>
+        view.classList.remove("active")
+      );
+
+      let viewId="view-home";
+      const protectedRoutes=["/business","/driver","/admin"];
+
+      if(protectedRoutes.includes(path)&&!appUser){
+        DB.set("livrako_return_to",raw);
+        viewId="view-login";
+      }else{
+        if(path==="/auth-callback"){
+          if(appUser){
+            routeToDashboard();
+            return;
+          }
+          viewId="view-login";
+        }
+
+        if(path==="/login")viewId="view-login";
+        if(path==="/signup")viewId="view-signup";
+        if(path==="/track")viewId="view-track";
+        if(path==="/help")viewId="view-help";
+        if(path==="/terms")viewId="view-terms";
+        if(path==="/privacy")viewId="view-privacy";
+
+        if(path==="/business"){
+          viewId=appUser?.role==="driver"
+            ?"view-driver"
+            :appUser?.role==="admin"
+              ?"view-admin"
+              :"view-business";
+        }
+
+        if(path==="/driver"){
+          viewId=appUser?.role==="driver"
+            ?"view-driver"
+            :"view-business";
+        }
+
+        if(path==="/admin"){
+          viewId=appUser?.role==="admin"
+            ?"view-admin"
+            :"view-business";
+        }
+      }
+
+      const view=document.getElementById(viewId)||document.getElementById("view-home");
+      view.classList.add("active");
+      document.getElementById("navLinks").classList.remove("open");
+
+      setTimeout(async()=>{
+        if(viewId==="view-signup"){
+          const role=params.get("role")||"business";
+          const plan=params.get("plan");
+          selectSignupRole(role);
+          applySelectedPlan(plan);
+        }
+
+        if(viewId==="view-business"){
+          const requestedPanel=params.get("panel");
+
+          if(["dashboard","orders","new","ai"].includes(requestedPanel)){
+            businessPanel=requestedPanel;
+          }
+
+          document.querySelectorAll("[data-business]").forEach(button=>
+            button.classList.toggle("active",button.dataset.business===businessPanel)
+          );
+
+          await renderBusiness();
+        }
+
+        if(viewId==="view-driver"){
+          await renderDriver();
+        }
+
+        if(viewId==="view-admin"){
+          const requestedPanel=params.get("panel");
+
+          if(["overview","users","setup"].includes(requestedPanel)){
+            adminPanel=requestedPanel;
+          }
+
+          document.querySelectorAll("[data-admin]").forEach(button=>
+            button.classList.toggle("active",button.dataset.admin===adminPanel)
+          );
+
+          await renderAdmin();
+        }
+
+        if(viewId==="view-track"){
+          const code=params.get("code");
+
+          if(code){
+            document.getElementById("trackCode").value=code;
+            await trackOrder();
+          }
+        }
+
+        if(anchor){
+          document.getElementById(anchor)?.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+          });
+        }
+
+        initReveal();
+        initTilt();
+      },120);
+    }
+
+    function initReveal(){
+      const items=document.querySelectorAll(".hf-reveal:not(.in)");
+
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:.12});
+
+      items.forEach(item=>observer.observe(item));
+    }
+
+    function initTilt(){
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+      document.querySelectorAll("[data-hf-tilt]").forEach(card=>{
+        if(card.dataset.hfReady)return;
+        card.dataset.hfReady="1";
+
+        card.addEventListener("mousemove",event=>{
+          const rect=card.getBoundingClientRect();
+          const x=(event.clientX-rect.left)/rect.width-.5;
+          const y=(event.clientY-rect.top)/rect.height-.5;
+
+          card.style.transform=
+            `perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-2px)`;
+        });
+
+        card.addEventListener("mouseleave",()=>{
+          card.style.transform="";
+        });
+      });
+    }
+
+    function startHyperFrames(){
+      const canvas=document.getElementById("hfStage");
+      const ctx=canvas.getContext("2d");
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if(reduced)return;
+
+      let width;
+      let height;
+      let dpr;
+      let particles=[];
+      const pointer={x:0,y:0,active:false};
+
+      function resize(){
+        dpr=Math.min(devicePixelRatio||1,2);
+        width=canvas.width=innerWidth*dpr;
+        height=canvas.height=innerHeight*dpr;
+        canvas.style.width=innerWidth+"px";
+        canvas.style.height=innerHeight+"px";
+
+        particles=Array.from(
+          {length:Math.min(60,Math.floor(innerWidth/22))},
+          (_,index)=>({
+            x:Math.random()*width,
+            y:Math.random()*height,
+            vx:(Math.random()-.5)*.28*dpr,
+            vy:(Math.random()-.5)*.28*dpr,
+            radius:(Math.random()*2+1)*dpr,
+            phase:Math.random()*Math.PI*2,
+            label:index%9===0
+          })
+        );
+      }
+
+      function draw(time){
+        ctx.clearRect(0,0,width,height);
+        ctx.globalAlpha=.76;
+
+        particles.forEach((particle,index)=>{
+          particle.x+=particle.vx+Math.cos(time*.0006+particle.phase)*.08*dpr;
+          particle.y+=particle.vy+Math.sin(time*.0007+particle.phase)*.08*dpr;
+
+          if(particle.x<0)particle.x=width;
+          if(particle.x>width)particle.x=0;
+          if(particle.y<0)particle.y=height;
+          if(particle.y>height)particle.y=0;
+
+          ctx.beginPath();
+          ctx.fillStyle=index%5===0?"#FFD801":"#000000";
+          ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI*2
+          );
+          ctx.fill();
+
+          if(particle.label){
+            ctx.font=`${10*dpr}px DM Mono`;
+            ctx.fillStyle="#000000";
+            ctx.globalAlpha=.22;
+            ctx.fillText(
+              "LVK",
+              particle.x+7*dpr,
+              particle.y-7*dpr
+            );
+            ctx.globalAlpha=.76;
+          }
+        });
+
+        for(let first=0;first<particles.length;first++){
+          for(let second=first+1;second<particles.length;second++){
+            const a=particles[first];
+            const b=particles[second];
+            const distance=Math.hypot(a.x-b.x,a.y-b.y);
+
+            if(distance<150*dpr){
+              ctx.globalAlpha=(1-distance/(150*dpr))*.16;
+              ctx.strokeStyle="#000000";
+              ctx.lineWidth=1*dpr;
+              ctx.beginPath();
+              ctx.moveTo(a.x,a.y);
+              ctx.lineTo(b.x,b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        if(pointer.active){
+          const pulse=86+Math.sin(time*.003)*7;
+          ctx.globalAlpha=.2;
+          ctx.strokeStyle="#FFD801";
+          ctx.lineWidth=2*dpr;
+          ctx.beginPath();
+          ctx.arc(
+            pointer.x*dpr,
+            pointer.y*dpr,
+            pulse*dpr,
+            0,
+            Math.PI*2
+          );
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha=1;
+        requestAnimationFrame(draw);
+      }
+
+      addEventListener("resize",resize);
+
+      addEventListener("pointermove",event=>{
+        pointer.x=event.clientX;
+        pointer.y=event.clientY;
+        pointer.active=true;
+      });
+
+      document.documentElement.addEventListener("pointerleave",()=>{
+        pointer.active=false;
+      });
+
+      resize();
+      requestAnimationFrame(draw);
+    }
+
+    document.getElementById("menuToggle").addEventListener("click",()=>{
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(link=>{
+      link.addEventListener("click",()=>{
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+
+    window.addEventListener("hashchange",router);
+    window.addEventListener("load",initAuth);
+  </script>
+</body>
+</html>
